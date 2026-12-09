@@ -16,9 +16,10 @@ function ExportPokemon(pokeInfo) {
 	var EV_counter = 0;
 	var finalText = "";
 	finalText = pokemon.name + (pokemon.item ? " @ " + pokemon.item : "") + "\n";
+	if (isShinySet(pokeInfo.find("input.set-selector").val())) finalText += "Shiny: Yes\n";
 	finalText += "Level: " + pokemon.level + "\n";
 	finalText += pokemon.nature && gen > 2 ? pokemon.nature + " Nature" + "\n" : "";
-	finalText += pokemon.teraType && gen > 8 ? "Tera Type: " + pokemon.teraType : "";
+	finalText += pokemon.teraType && gen > 8 ? "Tera Type: " + pokemon.teraType + "\n" : "";
 	finalText += pokemon.ability ? "Ability: " + pokemon.ability + "\n" : "";
 	if (gen > 2) {
 		var EVs_Array = [];
@@ -85,12 +86,15 @@ function normalizeSavedMoveList(rawMoves) {
 }
 
 function resolveCustomSetStorageKey(speciesSetMap, requestedSetName) {
-	var preferred = String(requestedSetName || "").trim() || "Custom Set";
-	if (!speciesSetMap || typeof speciesSetMap !== "object") return preferred;
-	if (Object.prototype.hasOwnProperty.call(speciesSetMap, preferred)) return preferred;
-	if (Object.prototype.hasOwnProperty.call(speciesSetMap, "Custom Set")) return "Custom Set";
-	var existingSetNames = Object.keys(speciesSetMap);
-	return existingSetNames.length ? existingSetNames[0] : preferred;
+	return String(requestedSetName || "").trim() || "Custom Set";
+}
+
+function getUniqueCustomSetStorageKey(speciesSetMap, requestedSetName) {
+	var baseName = resolveCustomSetStorageKey(speciesSetMap, requestedSetName);
+	if (!speciesSetMap || !Object.prototype.hasOwnProperty.call(speciesSetMap, baseName)) return baseName;
+	var suffix = 2;
+	while (Object.prototype.hasOwnProperty.call(speciesSetMap, baseName + " " + suffix)) suffix++;
+	return baseName + " " + suffix;
 }
 
 function collapseSpeciesSetMapToSingleEntry(speciesSetMap) {
@@ -154,6 +158,7 @@ function SavePokemonSet(pokeInfo) {
 	var selectedSet = pokeInfo.find("input.set-selector").val() || "";
 	var parsedSet = typeof parseSetId === "function" ? parseSetId(selectedSet) : null;
 	var baseSetName = (parsedSet && parsedSet.label) || getSetNameFromSelection(selectedSet) || "Custom Set";
+	pokemon.shiny = isShinySet(selectedSet);
 	pokemon.nameProp = baseSetName;
 	pokemon.isCustomSet = true;
 	pokemon.moves = getMoveNamesFromSelectors(pokeInfo, getExistingSetMovesForSave(selectedSet));
@@ -308,7 +313,7 @@ function getStats(currentPoke, rows, offset) {
 	var currentTeraType;
 	var currentNature;
 	currentPoke.level = 100;
-	for (var x = offset; x < offset + 9; x++) {
+	for (var x = offset; x < rows.length; x++) {
 		if (!rows[x] || !rows[x].trim()) {
 			break;
 		}
@@ -319,6 +324,9 @@ function getStats(currentPoke, rows, offset) {
 		var j;
 
 		switch (currentRow[0]) {
+		case 'Shiny':
+			currentPoke.shiny = /^yes$/i.test(String(currentRow[1] || '').trim());
+			break;
 		case 'Level':
 			currentPoke.level = parseInt(currentRow[1].trim());
 			break;
@@ -382,7 +390,7 @@ function getItem(currentRow, j) {
 function getMoves(currentPoke, rows, offset) {
 	var movesFound = false;
 	var moves = [];
-	for (var x = offset; x < offset + 12; x++) {
+	for (var x = offset; x < rows.length && rows[x].trim(); x++) {
 		if (rows[x]) {
 			if (rows[x][0] == "-") {
 				movesFound = true;
@@ -399,7 +407,7 @@ function getMoves(currentPoke, rows, offset) {
 	return currentPoke;
 }
 
-function addToDex(poke) {
+function addToDex(poke, isNewImport) {
 	var dexObject = {};
 	if ($("#randoms").prop("checked")) {
 		if (GEN9RANDOMBATTLE[poke.name] == undefined) GEN9RANDOMBATTLE[poke.name] = {};
@@ -434,6 +442,7 @@ function addToDex(poke) {
 	if (poke.PreDamage !== undefined && !Number.isNaN(poke.PreDamage)) {
 		dexObject.PreDamage = poke.PreDamage;
 	}
+	if (poke.shiny === true) dexObject.shiny = true;
 	dexObject.level = poke.level;
 	dexObject.evs = toLegacyStatsTable(poke.evs);
 	dexObject.ivs = toLegacyStatsTable(poke.ivs);
@@ -454,11 +463,11 @@ function addToDex(poke) {
 		customsets[poke.name] = {};
 	}
 	var storageSetName = resolveCustomSetStorageKey(customsets[poke.name], poke.nameProp);
+	if (isNewImport) storageSetName = getUniqueCustomSetStorageKey(customsets[poke.name], poke.nameProp);
 	poke.nameProp = storageSetName;
-	customsets[poke.name] = {};
 	customsets[poke.name][storageSetName] = dexObject;
 	if (poke.name === "Aegislash-Blade") {
-		customsets["Aegislash-Shield"] = {};
+		if (!customsets["Aegislash-Shield"]) customsets["Aegislash-Shield"] = {};
 		customsets["Aegislash-Shield"][storageSetName] = dexObject;
 	}
 	updateDex(customsets);
@@ -551,7 +560,7 @@ function addSets(pokes, name) {
 				currentPoke.teraType = getTeraType(rows[i + 1].split(":"));
 				currentPoke = getStats(currentPoke, rows, i + 1);
 				currentPoke = getMoves(currentPoke, rows, i);
-				addToDex(currentPoke);
+				addToDex(currentPoke, true);
 				addBoxed(currentPoke);
 				addedpokes++;
 				break;

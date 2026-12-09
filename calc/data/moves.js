@@ -77,8 +77,8 @@ var RBY = {
     Fissure: { bp: 110, type: 'Ground' },
     Fly: { bp: 95, type: 'Flying' },
     'Focus Energy': { bp: 0, category: 'Status', type: 'Normal' },
-    'Fury Attack': { bp: 18, type: 'Normal', multihit: [2, 5] },
-    'Fury Swipes': { bp: 18, type: 'Normal', multihit: [2, 5] },
+    'Fury Attack': { bp: 30, type: 'Normal', multihit: [2, 5] },
+    'Fury Swipes': { bp: 25, type: 'Normal', multihit: [2, 5] },
     Glare: { bp: 0, category: 'Status', type: 'Normal' },
     Growth: { bp: 0, category: 'Status', type: 'Normal' },
     Guillotine: { bp: 0, type: 'Steel' },
@@ -121,7 +121,7 @@ var RBY = {
     'Soft-Boiled': { bp: 0, category: 'Status', type: 'Normal' },
     'Solar Beam': { bp: 120, type: 'Grass' },
     'Sonic Boom': { bp: 1, type: 'Normal' },
-    'Spike Cannon': { bp: 20, type: 'Poison', multihit: [2, 5], isPulse: true },
+    'Spike Cannon': { bp: 25, type: 'Poison', multihit: [2, 5], isPulse: true },
     Stomp: { bp: 65, type: 'Ground' },
     Struggle: { bp: 50, type: 'Normal', recoil: [1, 2] },
     'Stun Spore': { bp: 0, category: 'Status', type: 'Grass' },
@@ -468,7 +468,7 @@ var ADV_PATCH = {
     'Vital Throw': { makesContact: true },
     'Wing Attack': { makesContact: true },
     'Arm Thrust': {
-        bp: 20,
+        bp: 25,
         type: 'Fighting',
         multihit: [2, 5],
         makesContact: true

@@ -4064,7 +4064,7 @@ var BW_PATCH = {
     },
     'Emboar-Mega': {
         types: ['Fire', 'Fighting'],
-        bs: { hp: 110, at: 148, df: 90, sa: 107, sd: 105, sp: 75 },
+        bs: { hp: 110, at: 153, df: 90, sa: 97, sd: 105, sp: 75 },
         weightkg: 180.3,
         abilities: { 0: 'Supreme Overlord' },
         baseSpecies: 'Emboar'
@@ -9025,6 +9025,8 @@ var PLA_PATCH = {
     }
 };
 var SV_PATCH = {
+    Rotom: { otherFormes: ['Rotom-Fan', 'Rotom-Frost', 'Rotom-Heat', 'Rotom-Mow', 'Rotom-Stereo', 'Rotom-Wash'] },
+    Snorlax: { otherFormes: ['Snorlax-Mega', 'Mosslax'] },
     Bisharp: { nfe: true },
     Cresselia: { bs: { hp: 120, at: 70, df: 110, sa: 75, sd: 120, sp: 85 } },
     Dunsparce: { nfe: true },
@@ -9548,6 +9550,13 @@ var SV_PATCH = {
         gender: 'N',
         abilities: { 0: 'Hadron Engine' }
     },
+    Mosslax: {
+        types: ['Normal', 'Grass'],
+        bs: { hp: 160, at: 110, df: 65, sa: 65, sd: 110, sp: 30 },
+        weightkg: 460,
+        abilities: { 0: 'Immunity' },
+        baseSpecies: 'Snorlax'
+    },
     Munkidori: {
         types: ['Poison', 'Psychic'],
         bs: { hp: 88, at: 75, df: 66, sa: 130, sd: 90, sp: 106 },
@@ -9773,6 +9782,14 @@ var SV_PATCH = {
         weightkg: 380,
         gender: 'N',
         abilities: { 0: 'Protosynthesis' }
+    },
+    'Rotom-Stereo': {
+        types: ['Electric', 'Normal'],
+        bs: { hp: 50, at: 65, df: 107, sa: 105, sd: 107, sp: 86 },
+        weightkg: 0.3,
+        abilities: { 0: 'Levitate' },
+        gender: 'N',
+        baseSpecies: 'Rotom'
     },
     'Sandy Shocks': {
         types: ['Electric', 'Ground'],

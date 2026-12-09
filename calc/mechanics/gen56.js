@@ -347,7 +347,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
             attacker.hasStatus('brn') && move.category === 'Special') ||
         (attacker.hasAbility('Toxic Boost') &&
             attacker.hasStatus('psn', 'tox') && move.category === 'Physical')) {
-        bpMods.push(6144);
+        bpMods.push(attacker.hasAbility('Toxic Boost') ? 8192 : 6144);
         desc.attackerAbility = attacker.ability;
     }
     else if (attacker.hasAbility('Analytic') && turnOrder !== 'first') {

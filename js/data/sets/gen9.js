@@ -1944,6 +1944,15 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Earthquake","Liquidation","Stone Edge","Thunder Wave"]
+        },
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001296",
+            "level": 97,
+            "ability": "Moxie",
+            "item": "Bright Powder",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Dragon Dance","Aqua Tail","Fly","Earthquake"]
         }
     },
     "Sawk": {
@@ -2202,6 +2211,7 @@ var SETDEX_SV = {
     "Black Belt Takao | Dewford Gym": {
             "index": "0000000102",
             "level": 23,
+            "Shiny": "True",
             "ability": "Shadow Tag",
             "item": "Sticky Barb",
             "nature": "Gentle",
@@ -4092,6 +4102,15 @@ var SETDEX_SV = {
             "setdoubleSide": 2,
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Fake Out","Gunk Shot","Dynamic Punch","Sucker Punch"]
+        },
+        "Commander Saturn | Distortion World": {
+            "index": "0000001288",
+            "level": 97,
+            "ability": "Poison Touch",
+            "item": "Focus Sash",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Sucker Punch","Close Combat","Dire Claw","Fake Out"]
         }
     },
     "Chansey": {
@@ -4373,6 +4392,7 @@ var SETDEX_SV = {
     "PKMN Ranger Catherine | Route 119": {
             "index": "0000000727",
             "level": 74,
+            "Shiny": "True",
             "ability": "Thick Fat",
             "item": "White Herb",
             "Terrain": "Grassy",
@@ -4503,6 +4523,7 @@ var SETDEX_SV = {
     "Tag Partner Steven": {
         "index": "0000001230",
         "level": 95,
+        "Shiny": "True",
         "ability": "Stall",
         "item": "Zoom Lens",
         "nature": "Brave",
@@ -10184,6 +10205,17 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Stored Power","Flamethrower","Terrain Pulse","Will-O-Wisp"]
+        },
+        "Commander Mars | Distortion World": {
+            "index": "0000001282",
+            "level": 97,
+            "ability": "Sheer Force",
+            "item": "Quick Claw",
+            "nature": "Modest",
+            "ivs": {
+                "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+            },
+            "moves": ["Psystrike","Flamethrower","Energy Ball","Yawn"]
         }
     },
     "Komala": {
@@ -10810,6 +10842,7 @@ var SETDEX_SV = {
     "Pokemaniac Steve | Route 114": {
             "index": "0000000522",
             "level": 0,
+            "Shiny": "True",
             "ability": "Lunar Veil",
             "item": "Misty Seed",
             "nature": "Timid",
@@ -11067,7 +11100,18 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Hyper Voice","Draco Meteor","Psychic Noise","Nasty Plot"]
-        }
+        },
+    "Commander Jupiter | Distortion World": {
+        "index": "0000001276",
+        "level": 97,
+        "ability": "Aerilate",
+        "item": "Life Orb",
+        "nature": "Timid",
+        "ivs": {
+            "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+        },
+        "moves": ["Flamethrower","Boomburst","Spacial Rend","Focus Blast"]
+    }
     },
     "Torkoal": {
     "Team Galactic Grunt #3 & #4 | Mt Pyre": {
@@ -11923,6 +11967,7 @@ var SETDEX_SV = {
         "Team Magma Grunt #2 | Magma Hideout" : {
         "index": "0000000860",
         "level": 79,
+        "Shiny": "True",
         "ability": "Sand Rush",
         "item": "Expert Belt",
         "nature": "Jolly",
@@ -12809,6 +12854,7 @@ var SETDEX_SV = {
         "Tag Partner Steven": {
             "index": "0000001232",
             "level": 95,
+            "Shiny": "True",
             "ability": "Sturdy",
             "item": "Covert Cloak",
             "nature": "Impish",
@@ -12940,6 +12986,15 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Earthquake","Knock Off","Icicle Spear","Rock Slide"]
+        },
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001297",
+            "level": 97,
+            "ability": "Thick Fat",
+            "item": "Berserk Gene",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Trailblaze","Earthquake","Icicle Crash","Knock Off"]
         }
     },
     "Gabite": {
@@ -12998,6 +13053,7 @@ var SETDEX_SV = {
         "Rival Steven | Route 118": {
             "index": "0000000615",
             "level": 73,
+            "Shiny": "True",
             "ability": "Clear Body",
             "item": "Leftovers",
             "nature": "Hasty",
@@ -13041,6 +13097,7 @@ var SETDEX_SV = {
         "Tag Partner Steven": {
             "index": "0000001227",
             "level": 95,
+            "Shiny": "True",
             "ability": "Tough Claws",
             "item": "Metagrossite",
             "nature": "Brave",
@@ -13287,6 +13344,15 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Dark Pulse","Psychic","Flamethrower","Will-O-Wisp"]
+        },
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001298",
+            "level": 97,
+            "ability": "Beads of Ruin",
+            "item": "Life Orb",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Fire Blast","Dark Pulse","Scald","Extrasensory"]
         }
     },
     "Slaking": {
@@ -13577,6 +13643,15 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Expanding Force","Armor Cannon","Energy Ball","Dark Pulse"]
+        },
+        "Commander Saturn | Distortion World": {
+            "index": "0000001291",
+            "level": 96,
+            "ability": "Mega Launcher",
+            "item": "White Herb",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Shell Smash","Armor Cannon","Psyshock","Energy Ball"]
         }
     },
     "Salamence": {
@@ -13738,6 +13813,7 @@ var SETDEX_SV = {
         "Tag Partner Steven": {
             "index": "0000001229",
             "level": 95,
+            "Shiny": "True",
             "ability": "Battle Armor",
             "item": "Life Orb",
             "nature": "Adamant",
@@ -13858,7 +13934,7 @@ var SETDEX_SV = {
             "level": 71,
             "ability": "Thick Fat",
             "item": "Lum Berry",
-            "nature": "Serious",
+            "nature": "Sassy",
             "Weather": "Hail",
             "setdouble": "True",
             "setdoubleGroup": "giant-chasm-wyatt-jacob",
@@ -13968,6 +14044,7 @@ var SETDEX_SV = {
         "Tag Partner Steven": {
             "index": "0000001228",
             "level": 95,
+            "Shiny": "True",
             "ability": "Illuminate",
             "item": "Power Herb",
             "nature": "Modest",
@@ -14162,6 +14239,15 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Body Slam","Drain Punch","Knock Off","Zen Headbutt"]
+        },
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001295",
+            "level": 98,
+            "ability": "Clear Body",
+            "item": "Lum Berry",
+            "nature": "Adamant",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Rock Climb","Slam","Circle Throw","Stealth Rock"]
         }
     },
     "Shedinja": {
@@ -14236,7 +14322,7 @@ var SETDEX_SV = {
             "moves": ["Knock Off","Ice Punch","Shed Tail","Drain Punch"]
         }
     },
-    "Excadrill": {
+    "Excadrill-Mega": {
         "Captain Gary | Giant Chasm": {
             "index": "0000000691",
             "level": "+1",
@@ -14413,6 +14499,7 @@ var SETDEX_SV = {
             "level": 75,
             "ability": "Hadron Engine",
             "item": "Lansat Berry",
+            "Shiny": "True",
             "Terrain": "Electric",
             "nature": "Bold",
             "ivs": {
@@ -14741,6 +14828,17 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Roost","Fiery Wrath","Hurricane","Sucker Punch"]
+    },
+    "Commander Mars | Distortion World": {
+        "index": "0000001283",
+        "level": 98,
+        "ability": "Berserk",
+        "item": "Iapapa Berry",
+        "nature": "Timid",
+        "ivs": {
+            "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+        },
+        "moves": ["Nasty Plot","Flamethrower","Fiery Wrath","Aeroblast"]
     }
 },
 "Iron Crown": {
@@ -15550,7 +15648,16 @@ var SETDEX_SV = {
             "setdoubleSide": 1,
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Superpower","Power Trip","Fire Lash","Protect"]
-        }
+        },
+    "Commander Jupiter | Distortion World": {
+        "index": "0000001280",
+        "level": 98,
+        "ability": "Contrary",
+        "item": "Malamarite",
+        "nature": "Jolly",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Close Combat","Power Trip","Liquidation","Psychic Fangs"]
+    }
     },
 "Marowak-Alola": {
     "Gentleman Walter | Route 121": {
@@ -15617,6 +15724,15 @@ var SETDEX_SV = {
             "setdoubleSide": 2,
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Megahorn","Gunk Shot","High Horsepower","Protect"]
+        },
+        "Commander Saturn | Distortion World": {
+            "index": "0000001292",
+            "level": 98,
+            "ability": "Speed Boost",
+            "item": "Scolipite",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Protect","Megahorn","Gunk Shot","Rock Slide"]
         }
     },
 "Omastar": {
@@ -15701,6 +15817,7 @@ var SETDEX_SV = {
     "Tag Partner Steven": {
         "index": "0000001231",
         "level": 95,
+        "Shiny": "True",
         "ability": "Overcoat",
         "item": "Rocky Helmet",
         "nature": "Adamant",
@@ -16051,6 +16168,15 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Dragon Dance","Earthquake","Lash Out","Dragon Rush"]
+    },
+    "Commander Saturn | Distortion World": {
+        "index": "0000001289",
+        "level": 97,
+        "ability": "Protosynthesis",
+        "item": "Booster Energy",
+        "nature": "Adamant",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Dragon Dance","Scale Chomp","Lash Out","Iron Tail"]
     }
 },
 "Mewtwo": {
@@ -16383,6 +16509,15 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Water Spout","Ice Beam","Flamethrower","Slack Off"]
+    },
+    "Commander Saturn | Distortion World": {
+        "index": "0000001287",
+        "level": 97,
+        "ability": "Sniper",
+        "item": "Quick Claw",
+        "nature": "Quiet",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Ice Beam","Mud Bomb","Octazooka","Water Spout"]
     }
 },
 "Raging Bolt": {
@@ -16689,6 +16824,17 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Swords Dance","Ivy Cudgel","Horn Leech","Knock Off"]
+    },
+    "Commander Mars | Distortion World": {
+        "index": "0000001286",
+        "level": 97,
+        "ability": "Water Absorb",
+        "item": "Wellspring Mask",
+        "nature": "Jolly",
+        "ivs": {
+            "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+        },
+        "moves": ["Swords Dance","Horn Leech","Stone Edge","Ivy Cudgel"]
     }
 },
 "Dialga": {
@@ -16822,6 +16968,15 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Swords Dance","Sacred Sword","Mighty Cleave","Stomping Tantrum"]
+    },
+    "Commander Saturn | Distortion World": {
+        "index": "0000001290",
+        "level": 96,
+        "ability": "Sharpness",
+        "item": "Life Orb",
+        "nature": "Adamant",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Mighty Cleave","Close Combat","High Horsepower","Quick Attack"]
     }
 },
 "Camerupt-Mega": {
@@ -17350,6 +17505,17 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Giga Drain","Ancient Power","Dragon Pulse","Bug Buzz"]
+    },
+    "Commander Mars | Distortion World": {
+        "index": "0000001284",
+        "level": 98,
+        "ability": "Tinted Lens",
+        "item": "Choice Scarf",
+        "nature": "Modest",
+        "ivs": {
+        "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+        },
+        "moves": ["Core Enforcer","Bug Buzz","Ancient Power","Heat Wave"]
     }
 },
 "Girafarig": {
@@ -17620,6 +17786,15 @@ var SETDEX_SV = {
             "setdoubleSide": 1,
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Knock Off","Fire Lash","Gunk Shot","Sucker Punch"]
+        },
+        "Commander Jupiter | Distortion World": {
+            "index": "0000001275",
+            "level": 96,
+            "ability": "Aftermath",
+            "item": "Focus Band",
+            "nature": "Hasty",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Explosion","Toxic Spikes","Dark Pulse","Poison Fang"]
         }
     },
     "Purugly": {
@@ -17634,6 +17809,105 @@ var SETDEX_SV = {
             "setdoubleSide": 2,
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Fake Out","Double-Edge","Knock Off","Parting Shot"]
+        },
+        "Commander Mars | Distortion World": {
+            "index": "0000001281",
+            "level": 97,
+            "ability": "Defiant",
+            "item": "Chople Berry",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Double-Edge","Sing","U-turn","Knock Off"]
+        }
+    },
+    "Silvally-Ground": {
+        "Commander Jupiter | Distortion World": {
+            "index": "0000001277",
+            "level": 97,
+            "ability": "RKS System",
+            "item": "Ground Memory",
+            "nature": "Hasty",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Multi-Attack","Close Combat","Explosion","Ice Beam"]
+        }
+    },
+    "Melmetal": {
+        "Commander Jupiter | Distortion World": {
+            "index": "0000001278",
+            "level": 97,
+            "ability": "Iron Fist",
+            "item": "Assault Vest",
+            "nature": "Careful",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Double Iron Bash","Earthquake","Ice Hammer","Dizzy Punch"]
+        }
+    },
+    "Blacephalon": {
+        "Commander Jupiter | Distortion World": {
+            "index": "0000001279",
+            "level": 97,
+            "ability": "Beast Boost",
+            "item": "Jaboca Berry",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Substitute","Flamethrower","Shadow Ball","Strange Steam"]
+        }
+    },
+    "Glimmora-Mega": {
+        "Commander Mars | Distortion World": {
+            "index": "0000001285",
+            "level": 98,
+            "ability": "Adaptability",
+            "item": "Glimmoranite",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Power Gem","Sludge Bomb","Earth Power","Energy Ball"]
+        }
+    },
+    "Palkia-Origin": {
+        "Team Galactic Cyrus 1 | Distortion World": {
+            "index": "0000001293",
+            "level": 98,
+            "Shiny": "True",
+            "ability": "Telepathy",
+            "item": "Lustrous Globe",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Surf","Spacial Rend","Dragon Cheer","Flamethrower"]
+        }
+    },
+    "Dialga-Origin": {
+        "Team Galactic Cyrus 1 | Distortion World": {
+            "index": "0000001294",
+            "level": 98,
+            "Shiny": "True",
+            "ability": "Telepathy",
+            "item": "Adamant Crystal",
+            "nature": "Modest",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Metal Sound","Flash Cannon","Dragon Pulse","Ice Beam"]
+        }
+    },
+    "Giratina-Origin": {
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001299",
+            "level": 98,
+            "ability": "Shadow Tag",
+            "item": "Griseous Core",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Aura Sphere","Ancient Power","Shadow Ball","Dragon Pulse"]
+        }
+    },
+    "Lucario-Mega": {
+        "Team Galactic Cyrus 2 | Distortion World": {
+            "index": "0000001300",
+            "level": 98,
+            "ability": "Adaptability",
+            "item": "Lucarionite Z",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Nasty Plot","Aura Sphere","Flash Cannon","Water Pulse"]
         }
     },
 };

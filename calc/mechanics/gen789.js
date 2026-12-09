@@ -829,7 +829,7 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
         (attacker.hasAbility('Strong Jaw') && move.flags.bite) ||
         (attacker.hasAbility('Steely Spirit') && move.hasType('Steel')) ||
         (attacker.hasAbility('Sharpness', 'Surge Cutter') && move.flags.slicing)) {
-        bpMods.push(6144);
+        bpMods.push(attacker.hasAbility('Toxic Boost') ? 8192 : 6144);
         desc.attackerAbility = attacker.ability;
     }
     var aura = "".concat(move.type, " Aura");

@@ -1,0 +1,104 @@
+/* Gen 5 presentation uses the calculator's existing grids and visibility rules. */
+body.ui-gen5 {
+    --text: #f0f3f5;
+    --background: #191919;
+    --fieldset-color: #282828;
+    --button-selected: #275379;
+    --side-accent: #45baff;
+    --screen-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 3v8M3 7h8' stroke='%231b3834' stroke-width='1.5'/%3E%3C/svg%3E");
+    background: linear-gradient(90deg, #0002 1px, transparent 1px) 0 0 / 7px 7px,
+                linear-gradient(#0002 1px, transparent 1px) 0 0 / 7px 7px #202020;
+    color: var(--text);
+    color-scheme: dark;
+    font-family: Consolas, "Lucida Console", monospace;
+}
+
+.ui-gen5 .wrapper { background: transparent; color: var(--text); }
+.ui-gen5 :is(button, input, select, textarea, .title-text, .btn) { font-family: inherit; }
+.ui-gen5 .header, .ui-gen5 [aria-label="Calculator tools"] {
+    background: #171717;
+    border-bottom: 1px solid #52595b;
+    box-shadow: none;
+}
+.ui-gen5 .title-text { color: #fff; text-shadow: 1px 1px #365768; }
+.ui-gen5 .header .nav .button,
+.ui-gen5 .btn:not(.move-colour-btn) {
+    background: #38384c;
+    color: #f5f6fb;
+    border: 1px solid #9293a4;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+.ui-gen5 .calc-top-action-btn, .ui-gen5 .settings-choice-btn,
+.ui-gen5 .move-result-subgroup label.btn {
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+}
+.ui-gen5 .btn:hover, .ui-gen5 .nav .button:hover { background-color: #4a5065; }
+.ui-gen5 .btn.is-active, .ui-gen5 .visually-hidden:checked + .btn {
+    background-color: var(--button-selected);
+    color: #fff;
+    border-color: #83d8ff;
+}
+.ui-gen5 .btn:focus-visible, .ui-gen5 .visually-hidden:focus-visible + .btn {
+    box-shadow: inset 0 0 0 2px #b6ecff;
+}
+.ui-gen5 #p2, .ui-gen5 #trainer-mons-opposing { --side-accent: #ff5851; }
+.ui-gen5 fieldset, .ui-gen5 .calc-side-panel, .ui-gen5 .settings-section {
+    background-color: var(--fieldset-color);
+    color: var(--text);
+    border-color: #494949;
+    border-radius: 0;
+}
+.ui-gen5 fieldset > legend, .ui-gen5 .calc-side-header, .ui-gen5 .result-move-header {
+    box-sizing: border-box;
+    background: #263334;
+    border-bottom: 1px solid #8e9c9b;
+    color: #f1f8f8;
+}
+.ui-gen5 fieldset > legend {
+    width: 100%;
+    background: repeating-linear-gradient(114deg, transparent 0 4px, var(--side-accent) 4px 7px)
+                right 6px center / 28px 11px no-repeat #263334;
+}
+.ui-gen5 :is(select, textarea, input:not([type=checkbox]):not([type=radio]), .select2-choice, .select2-drop) {
+    background-color: #191919;
+    border-color: #505050;
+    color: var(--text);
+    border-radius: 0;
+}
+.ui-gen5 .select2-container .select2-choice {
+    background: #191919;
+    color: var(--text);
+    box-shadow: none;
+}
+.ui-gen5 .select2-choice .select2-arrow { background: transparent; }
+.ui-gen5 .select2-choice > .select2-chosen { color: inherit; }
+.ui-gen5 .settings-note, .ui-gen5 a.links-lighten { color: #9dcadd; }
+
+.ui-gen5 .main-result-group, .ui-gen5 .simplified-side-header {
+    background: var(--screen-pattern) #080c0c;
+    border: 1px solid #475254;
+}
+.ui-gen5 .main-result-group { padding: .5em .8em; }
+.ui-gen5 .main-result-group .big-text, .ui-gen5 .main-result-group .small-text {
+    background: #191919;
+    padding: .25em .5em;
+    margin: 0;
+    white-space: normal;
+}
+.ui-gen5 .move-result-subgroup > div:not(.result-move-header),
+.ui-gen5 .poke-info > :is(.move1, .move2, .move3, .move4),
+.ui-gen5 .simplified-side-move-row {
+    background-color: #191919;
+    box-shadow: inset 0 -1px #414141;
+}
+.ui-gen5 .simplified-side-move-name {
+    color: #f5f8ff;
+    border-left: 2px solid var(--side-accent);
+    padding-left: 5px;
+}
+.ui-gen5 .simplified-side-header-text { color: #f5f8ff; }
+.ui-gen5 .simplified-side-stat-head { color: #b6c8cc; }
+.ui-gen5 .simplified-side-stat-row { box-shadow: inset 0 -1px #363636; }
+.ui-gen5 .trainer-pok img, .ui-gen5 .simplified-side-form-sprite { image-rendering: pixelated; }

@@ -1901,6 +1901,7 @@ function getDefaultAppSettings() {
 	return {
 		starterChoice: "totodile",
 		layoutMode: "standard",
+		uiStyle: "standard",
 		moreColour: true,
 		moveColors: false,
 		moveMeta: true,
@@ -1917,6 +1918,7 @@ function getAppSettings(forceReload) {
 	appSettingsCache = {
 		starterChoice: normalizeStarterChoice(parsed.starterChoice || defaults.starterChoice),
 		layoutMode: normalizeLayoutChoice(parsed.layoutMode || defaults.layoutMode),
+		uiStyle: parsed.uiStyle === "gen5" ? "gen5" : defaults.uiStyle,
 		moreColour: typeof parsed.moreColour === "boolean" ? parsed.moreColour : defaults.moreColour,
 		moveColors: typeof parsed.moveColors === "boolean" ? parsed.moveColors : defaults.moveColors,
 		moveMeta: typeof parsed.moveMeta === "boolean" ? parsed.moveMeta : defaults.moveMeta,
@@ -1931,6 +1933,7 @@ function saveAppSettings(nextSettings) {
 	appSettingsCache = {
 		starterChoice: normalizeStarterChoice(nextSettings.starterChoice),
 		layoutMode: normalizeLayoutChoice(nextSettings.layoutMode),
+		uiStyle: nextSettings.uiStyle === "gen5" ? "gen5" : "standard",
 		moreColour: !!nextSettings.moreColour,
 		moveColors: !!nextSettings.moveColors,
 		moveMeta: !!nextSettings.moveMeta,
@@ -1947,6 +1950,7 @@ function updateAppSettings(partial) {
 	return saveAppSettings({
 		starterChoice: partial && typeof partial.starterChoice !== "undefined" ? partial.starterChoice : current.starterChoice,
 		layoutMode: partial && typeof partial.layoutMode !== "undefined" ? partial.layoutMode : current.layoutMode,
+		uiStyle: partial && typeof partial.uiStyle !== "undefined" ? partial.uiStyle : current.uiStyle,
 		moreColour: partial && typeof partial.moreColour !== "undefined" ? partial.moreColour : current.moreColour,
 		moveColors: partial && typeof partial.moveColors !== "undefined" ? partial.moveColors : current.moveColors,
 		moveMeta: partial && typeof partial.moveMeta !== "undefined" ? partial.moveMeta : current.moveMeta,
@@ -2067,6 +2071,16 @@ function parseSetId(setId) {
 	};
 }
 
+function isShinySet(setId) {
+	if (!setId) return false;
+	var parsed = parseSetId(setId);
+	var sets = typeof setdex !== "undefined" && setdex && setdex[parsed.species];
+	var setData = sets && sets[parsed.label];
+	if (!setData) return false;
+	var shiny = setData.shiny !== undefined ? setData.shiny : setData.Shiny;
+	return shiny === true || /^(true|yes)$/i.test(String(shiny || "").trim());
+}
+
 function getDisplaySpeciesName(speciesName) {
 	return SPECIES_DISPLAY_NAME_ALIASES[String(speciesName || "").trim()] || speciesName;
 }
@@ -2176,7 +2190,7 @@ function syncInlinePokeSprite(pokeInfo) {
 	if (!inlineSpriteNode) return;
 	var speciesName = resolveInlineSpriteSpeciesForPokeInfo(pokeInfo);
 	if (!speciesName) return;
-	setTrainerSpriteImage(inlineSpriteNode, speciesName);
+	setTrainerSpriteImage(inlineSpriteNode, speciesName, pokeInfo.find("input.set-selector").val());
 	var formeSelect = pokeInfo.find(".forme");
 	var formeContainer = formeSelect.parent();
 	var hasFormes = !!(
@@ -2291,16 +2305,13 @@ function transformDittoFromOpposing(targetSideSelector, sourceSideSelector) {
 	var targetSpriteNode = getTopSpriteNodeForPokeInfo(targetPokeInfo);
 	if (targetSpriteNode && transformedSpecies) {
 		targetPokeInfo.attr("data-transform-species", transformedSpecies);
-		setTrainerSpriteImage(targetSpriteNode, transformedSpecies);
+		setTrainerSpriteImage(targetSpriteNode, transformedSpecies, targetPokeInfo.find("input.set-selector").val());
 	}
 	syncInlinePokeSprite(targetPokeInfo);
 	if (typeof performCalculations === "function") performCalculations();
 	syncDittoTransformButtons();
 }
 
-function getFragSpriteUrl(speciesName) {
-	return getInitialTrainerSpriteUrlByName(speciesName);
-}
 
 function normalizeSplitNumber(rawSplit) {
 	var split = parseInt(rawSplit, 10);
@@ -3194,7 +3205,7 @@ function createRosterSpriteFromSetId(setId) {
 	sprite.className = "trainer-pok left-side";
 	sprite.loading = "lazy";
 	sprite.decoding = "async";
-	setTrainerSpriteImage(sprite, parsed.species);
+	setTrainerSpriteImage(sprite, parsed.species, setId);
 	sprite.dataset.id = setId;
 	sprite.addEventListener("dragstart", dragstart_handler);
 	return sprite;
@@ -7281,7 +7292,7 @@ function renderFragSheet() {
 			"<td class=\"frag-num\">" + (i + 1) + "</td>" +
 			"<td title=\"" + escapeHtml(titleText) + "\" class=\"frags-mon-cell\">" +
 			"<div class=\"frags-mon-content\">" +
-			"<img class=\"frags-mon-sprite\" src=\"" + escapeHtml(getFragSpriteUrl(entry.species)) + "\" data-species=\"" + escapeHtml(entry.species) + "\"" + getPrimaryIconSheetLoadAttr(entry.species) + " onerror=\"applyIconSheetFallbackImage(this, this.getAttribute('data-species'))\" alt=\"\">" +
+			"<img class=\"frags-mon-sprite\" src=\"" + escapeHtml(getInitialTrainerSpriteUrlByName(entry.species, entry.setId)) + "\" data-species=\"" + escapeHtml(entry.species) + "\"" + getPrimaryIconSheetLoadAttr(entry.species, entry.setId) + " onerror=\"applyIconSheetFallbackImage(this, this.getAttribute('data-species'))\" alt=\"\">" +
 			"<span>" + escapeHtml(entry.species) + "</span></div></td>" +
 			"<td class=\"frag-life-cell\"><span class=\"frags-life-badge " + (isDead ? "frags-life-dead" : "frags-life-alive") + "\">" + (isDead ? "Dead" : "Alive") + "</span>" +
 			(deathFight ? "<div class=\"frags-death-fight\" title=\"Died on " + escapeHtml(deathFight) + "\">" + escapeHtml(deathFight) + "</div>" : "") +
@@ -7652,10 +7663,10 @@ function getNotesMonSlotHtml(turnIndex, fieldKey, selectedSetId, options, emptyL
 	var selected = String(selectedSetId || "").trim();
 	var speciesName = parseSetId(selected).species || "";
 	var spriteSrc = speciesName
-		? escapeHtml(getInitialTrainerSpriteUrlByName(speciesName))
+		? escapeHtml(getInitialTrainerSpriteUrlByName(speciesName, selected))
 		: POKEMON_ICON_FALLBACK_DATA_URL;
 	var spriteClass = "notes-mon-sprite" + (speciesName ? "" : " notes-mon-sprite-empty");
-	var spriteOnLoad = speciesName ? getPrimaryIconSheetLoadAttr(speciesName) : "";
+	var spriteOnLoad = speciesName ? getPrimaryIconSheetLoadAttr(speciesName, selected) : "";
 	var spriteOnError = speciesName ? " onerror=\"applyIconSheetFallbackImage(this, this.getAttribute('data-species'))\"" : "";
 	return "<div class=\"notes-mon-slot\">" +
 		"<select class=\"notes-set-select\" data-turn-index=\"" + turnIndex + "\" data-notes-field=\"" + escapeHtml(fieldKey) + "\" data-notes-fight-key=\"" + escapeHtml(fightKey) + "\">" +
@@ -8389,8 +8400,17 @@ function refreshThemeChoiceButtons() {
 	$("#settings-theme-dex").toggleClass("is-active", themeMode === "dex");
 }
 
+function applyUiStyle(style) {
+	$("body").toggleClass("ui-gen5", style === "gen5");
+	$("[data-ui-style]").each(function () {
+		var selected = $(this).attr("data-ui-style") === style;
+		$(this).toggleClass("is-active", selected).attr("aria-pressed", String(selected));
+	});
+}
+
 function syncSettingsPanelUi() {
 	var settings = getAppSettings();
+	applyUiStyle(settings.uiStyle);
 	$(".settings-choice-btn[data-starter-choice]").removeClass("is-active");
 	$(".settings-choice-btn[data-starter-choice='" + settings.starterChoice + "']").addClass("is-active");
 	$(".settings-choice-btn[data-layout-choice]").removeClass("is-active");
@@ -8495,7 +8515,7 @@ function bindCalcToolEvents() {
 			return;
 		}
 		spriteNode.classList.remove("notes-mon-sprite-empty");
-		setTrainerSpriteImage(spriteNode, speciesName);
+		setTrainerSpriteImage(spriteNode, speciesName, selectedSet);
 	});
 
 	$(document).off("input.notesnote", ".notes-note-input").on("input.notesnote", ".notes-note-input", function () {
@@ -8737,6 +8757,11 @@ function bindCalcToolEvents() {
 		refreshSetSelectorsForStarterChoice();
 	});
 
+	$("[data-ui-style]").off("click.settingsui").on("click.settingsui", function () {
+		var settings = updateAppSettings({uiStyle: $(this).attr("data-ui-style")});
+		applyUiStyle(settings.uiStyle);
+	});
+
 	$(document).off("click.settingslayout", ".settings-choice-btn[data-layout-choice]").on("click.settingslayout", ".settings-choice-btn[data-layout-choice]", function () {
 		var layoutChoice = $(this).attr("data-layout-choice");
 		updateAppSettings({layoutMode: layoutChoice});
@@ -8919,6 +8944,16 @@ var POKEMON_ICON_SHEET_COLUMNS = 12;
 var POKEMON_ICON_FALLBACK_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAALSURBVBhXY2AAAgAABQABqtXIUQAAAABJRU5ErkJggg==";
 var pokemonIconSheetRowsCache = 0;
 
+function getCustomFormSpriteSheets(speciesName) {
+	if (speciesName === "Mosslax") {
+		return {front: "./img/143-Mossy-Snorlax.png?alpha=1", icon: "./img/143-Mossy-Snorlax-Icon.png?alpha=1"};
+	}
+	if (speciesName === "Rotom-Stereo") {
+		return {front: "./img/479-Stereo-Rotom.png?alpha=1", icon: "./img/479-Stereo-Rotom-Icon.png?alpha=1"};
+	}
+	return null;
+}
+
 function shouldUseCustomTrainerSpriteRepo(pokemonName) {
 	return false;
 }
@@ -9000,10 +9035,25 @@ function normalizeShowdownSpriteName(pokemonName) {
 		.replace(/[^a-z0-9-]+/g, "");
 }
 
-function getShowdownTrainerSpriteUrlByName(pokemonName) {
+function getShowdownTrainerSpriteUrlByName(pokemonName, shiny) {
 	var spriteName = normalizeShowdownSpriteName(pokemonName);
+	if (shiny) {
+		var base = getTrainerSpriteBaseFallbackSpecies(pokemonName);
+		var baseName = normalizeShowdownSpriteName(base);
+		if (/^Nidoran(?:[-]?[FM]|[\u2640\u2642])$/i.test(pokemonName)) {
+			spriteName = /(?:f|\u2640)$/i.test(pokemonName) ? "nidoranf" : "nidoranm";
+		} else if (baseName && spriteName.indexOf(baseName + "-") === 0) {
+			spriteName = baseName.replace(/-/g, "") + "-" + spriteName.slice(baseName.length + 1).replace(/-/g, "");
+		} else if (!baseName || base === pokemonName) {
+			spriteName = pokemonName.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+		}
+		var iconKey = spriteName.replace(/-/g, "");
+		if (typeof ShinyPokemonIconKeys !== "undefined" && ShinyPokemonIconKeys.has(iconKey)) {
+			return "./img/shiny-icons.svg#" + iconKey;
+		}
+	}
 	return spriteName
-		? ("https://play.pokemonshowdown.com/sprites/gen5/" + spriteName + ".png")
+		? ("https://play.pokemonshowdown.com/sprites/gen5" + (shiny ? "-shiny/" : "/") + spriteName + ".png")
 		: "";
 }
 
@@ -9028,6 +9078,7 @@ function getIconSheetPositionForSpecies(speciesName) {
 function shouldPreferIconFallbackForSpecies(speciesName) {
 	var resolvedSpecies = String(speciesName || "").trim();
 	if (!resolvedSpecies) return false;
+	if (getCustomFormSpriteSheets(resolvedSpecies)) return true;
 	if (resolvedSpecies.indexOf("-Mega") === -1) return false;
 	return !!getIconSheetPositionForSpecies(resolvedSpecies);
 }
@@ -9036,13 +9087,15 @@ function shouldUseIconSheetAsPrimarySpriteSource(speciesName) {
 	return shouldPreferIconFallbackForSpecies(speciesName);
 }
 
-function getInitialTrainerSpriteUrlByName(pokemonName) {
+function getInitialTrainerSpriteUrlByName(pokemonName, setId) {
+	if (isShinySet(setId)) return getShowdownTrainerSpriteUrlByName(pokemonName, true);
 	return shouldUseIconSheetAsPrimarySpriteSource(pokemonName)
 		? POKEMON_ICON_FALLBACK_DATA_URL
 		: getTrainerSpriteUrlByName(pokemonName);
 }
 
-function getPrimaryIconSheetLoadAttr(speciesName) {
+function getPrimaryIconSheetLoadAttr(speciesName, setId) {
+	if (isShinySet(setId)) return ' data-sprite-fallback-stage="shiny"';
 	return shouldUseIconSheetAsPrimarySpriteSource(speciesName)
 		? " onload=\"applyIconSheetFallbackImage(this, this.getAttribute('data-species'))\""
 		: "";
@@ -9114,12 +9167,8 @@ function getIconSheetRenderBox(imgNode, useExpandedFallback) {
 	var cellWidth = POKEMON_ICON_WIDTH * scale;
 	var cellHeight = POKEMON_ICON_HEIGHT * scale;
 	return {
-		nodeWidth: nodeWidth,
-		nodeHeight: nodeHeight,
 		cellWidth: cellWidth,
-		cellHeight: cellHeight,
-		offsetX: (nodeWidth - cellWidth) / 2,
-		offsetY: (nodeHeight - cellHeight) / 2
+		cellHeight: cellHeight
 	};
 }
 
@@ -9129,12 +9178,35 @@ function applyIconSheetFallbackImage(imgNode, speciesName) {
 	imgNode.onload = null;
 	var requestedSpecies = speciesName || imgNode.getAttribute("data-species") || "";
 	var resolvedSpecies = getIconSheetFallbackSpecies(requestedSpecies, imgNode);
+	var customSheets = getCustomFormSpriteSheets(resolvedSpecies);
+	if (customSheets) {
+		var expanded = shouldUseExpandedIconFallback(imgNode);
+		var width = expanded ? (imgNode.clientWidth || imgNode.offsetWidth || 84) : POKEMON_ICON_WIDTH;
+		var height = expanded ? (imgNode.clientHeight || imgNode.offsetHeight || 84) : POKEMON_ICON_HEIGHT;
+		var frameSize = expanded ? Math.min(64, width, height) : width;
+		var sheetUrl = expanded ? customSheets.front : customSheets.icon;
+		imgNode.classList.add("sprite-icon");
+		imgNode.src = POKEMON_ICON_FALLBACK_DATA_URL;
+		imgNode.style.backgroundImage = "url('" + sheetUrl + "')";
+		imgNode.style.backgroundRepeat = "no-repeat";
+		imgNode.style.backgroundPosition = "0 0";
+		imgNode.style.backgroundSize = expanded ? (frameSize * 4) + "px " + frameSize + "px" : POKEMON_ICON_WIDTH + "px " + (POKEMON_ICON_HEIGHT * 2) + "px";
+		imgNode.style.width = (expanded ? frameSize : width) + "px";
+		imgNode.style.height = (expanded ? frameSize : height) + "px";
+		// Match the space a regular image leaves for its speed border.
+		if (imgNode.classList.contains("left-side") || imgNode.classList.contains("tag-partner-pok")) {
+			imgNode.style.boxSizing = "content-box";
+		}
+		imgNode.style.objectFit = "fill";
+		imgNode.style.imageRendering = "pixelated";
+		imgNode.style.transform = "none";
+		return true;
+	}
 	var position = getIconSheetPositionForSpecies(resolvedSpecies);
 	if (!position) return false;
 	if (imgNode.classList) imgNode.classList.add("sprite-icon");
 	var useExpandedFallback = shouldUseExpandedIconFallback(imgNode);
 	var renderBox = getIconSheetRenderBox(imgNode, useExpandedFallback);
-	var scale = renderBox.cellWidth / POKEMON_ICON_WIDTH;
 	if (imgNode.classList) {
 		imgNode.classList.toggle("sprite-icon-expanded", false);
 	}
@@ -9142,18 +9214,15 @@ function applyIconSheetFallbackImage(imgNode, speciesName) {
 	imgNode.style.backgroundImage = getPokemonIconSheetBackgroundImageValue(imgNode) +
 		", var(--trainer-pok-damage-layer, linear-gradient(transparent, transparent))";
 	imgNode.style.backgroundRepeat = "no-repeat, no-repeat";
-	imgNode.style.backgroundPosition = "-" + (position.col * POKEMON_ICON_WIDTH) + "px -" +
-		(position.row * POKEMON_ICON_HEIGHT) + "px, 0 0";
-	imgNode.style.backgroundSize = "auto, 100% 100%";
-	imgNode.style.width = POKEMON_ICON_WIDTH + "px";
-	imgNode.style.height = POKEMON_ICON_HEIGHT + "px";
+	imgNode.style.backgroundPosition = "-" + (position.col * renderBox.cellWidth) + "px -" +
+		(position.row * renderBox.cellHeight) + "px, 0 0";
+	imgNode.style.backgroundSize = (POKEMON_ICON_SHEET_COLUMNS * renderBox.cellWidth) + "px auto, 100% 100%";
+	imgNode.style.width = renderBox.cellWidth + "px";
+	imgNode.style.height = renderBox.cellHeight + "px";
 	imgNode.style.objectFit = "fill";
 	imgNode.style.objectPosition = "center center";
-	imgNode.style.imageRendering = "auto";
-	imgNode.style.transform = scale > 1
-		? ("translate(" + renderBox.offsetX + "px, " + renderBox.offsetY + "px) scale(" + scale + ")")
-		: "none";
-	imgNode.style.transformOrigin = "center center";
+	imgNode.style.imageRendering = useExpandedFallback ? "pixelated" : "auto";
+	imgNode.style.transform = "none";
 	return true;
 }
 
@@ -9161,6 +9230,7 @@ function applyPrimaryIconSheetIfNeeded(node, speciesName) {
 	if (!node) return;
 	var resolvedSpecies = String(speciesName || node.getAttribute("data-species") || "").trim();
 	if (!resolvedSpecies) return;
+	if (node.getAttribute("data-sprite-fallback-stage") === "shiny") return;
 	if (!shouldUseIconSheetAsPrimarySpriteSource(resolvedSpecies)) return;
 	applyIconSheetFallbackImage(node, resolvedSpecies);
 }
@@ -9205,7 +9275,7 @@ function advanceTrainerSpriteFallback(node, resolvedSpecies, tryShowdownFallback
 	applyIconSheetFallbackImage(node, resolvedSpecies);
 }
 
-function setTrainerSpriteImage(node, speciesName) {
+function setTrainerSpriteImage(node, speciesName, setId) {
 	if (!node) return;
 	var resolvedSpecies = speciesName || "";
 	var baseFallbackSpecies = getTrainerSpriteBaseFallbackSpecies(resolvedSpecies);
@@ -9220,6 +9290,7 @@ function setTrainerSpriteImage(node, speciesName) {
 	if (node.classList) node.classList.remove("sprite-icon-expanded");
 	node.style.width = "";
 	node.style.height = "";
+	node.style.boxSizing = "";
 	node.style.objectFit = "";
 	node.style.objectPosition = "";
 	node.style.imageRendering = "";
@@ -9229,6 +9300,17 @@ function setTrainerSpriteImage(node, speciesName) {
 	node.style.backgroundRepeat = "";
 	node.style.backgroundPosition = "";
 	node.style.backgroundSize = "";
+	node.onload = null;
+	node.onerror = null;
+	if (isShinySet(setId || node.getAttribute("data-id"))) {
+		node.setAttribute("data-sprite-fallback-stage", "shiny");
+		node.onerror = function () {
+			this.onerror = null;
+			applyIconSheetFallbackImage(this, resolvedSpecies);
+		};
+		node.src = getShowdownTrainerSpriteUrlByName(resolvedSpecies, true);
+		return;
+	}
 	if (shouldUseIconSheetAsPrimarySpriteSource(resolvedSpecies)) {
 		node.setAttribute("data-sprite-fallback-stage", "icon");
 		applyIconSheetFallbackImage(node, resolvedSpecies);
@@ -10342,7 +10424,7 @@ function getTrainerSequenceRows(range) {
 
 function trainerSequenceMonHtml(entry) {
 	var label = "[" + entry.indexText + "]" + entry.fullSetName;
-	return '<img class="trainer-pok right-side trainer-sequence-pok" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-species="' + escapeHtml(entry.pokemonName) + '" title="' + escapeHtml(label) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
+	return '<img class="trainer-pok right-side trainer-sequence-pok" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName, entry.fullSetName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-species="' + escapeHtml(entry.pokemonName) + '" title="' + escapeHtml(label) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName, entry.fullSetName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
 }
 
 function renderTrainerSequence() {
@@ -10470,7 +10552,7 @@ function getTagPartnerEntriesForBattle(opposingEntries) {
 function tagPartnerMonHtml(entry) {
 	var label = "[" + entry.indexText + "]" + entry.fullSetName;
 	var accessibleLabel = entry.pokemonName + " from " + entry.trainerLabel + "; click to load on the player side";
-	return '<img class="trainer-pok tag-partner-pok" role="listitem" tabindex="0" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-species="' + escapeHtml(entry.pokemonName) + '" aria-label="' + escapeHtml(accessibleLabel) + '" title="' + escapeHtml("Tag partner. " + label) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
+	return '<img class="trainer-pok tag-partner-pok" role="listitem" tabindex="0" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName, entry.fullSetName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-species="' + escapeHtml(entry.pokemonName) + '" aria-label="' + escapeHtml(accessibleLabel) + '" title="' + escapeHtml("Tag partner. " + label) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName, entry.fullSetName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
 }
 
 function renderTeamRightParty() {
@@ -10554,7 +10636,7 @@ function getTrainerPartyDisplayBaseFormName(entry) {
 	var resolvedPokemonName = resolveSetSpeciesNameForDexLookup(entry && entry.pokemonName);
 	var pokemon = pokedex && pokedex[resolvedPokemonName];
 	var baseSpeciesName = String(pokemon && pokemon.baseSpecies || "").trim();
-	if (!pokemon || !baseSpeciesName || resolvedPokemonName === baseSpeciesName || isTrainerPartyRegionalFormName(resolvedPokemonName) || isTrainerPartyIncarnateOrTherianFormName(resolvedPokemonName) || /^(?:Genesect|Deoxys|Meowstic-F|Meowstic|Rotom|Furfrou|Kyogre|Groudon|Ogerpon|Hoopa|Gourgeist|Oricorio|Ursaluna|Lycanroc|Toxtricity)(?:-|$)/i.test(resolvedPokemonName) || /^Indeedee(?:-[FM])?$/i.test(resolvedPokemonName)) return "";
+	if (!pokemon || !baseSpeciesName || resolvedPokemonName === baseSpeciesName || isTrainerPartyRegionalFormName(resolvedPokemonName) || isTrainerPartyIncarnateOrTherianFormName(resolvedPokemonName) || /^(?:Genesect|Deoxys|Meowstic-F|Meowstic|Rotom|Furfrou|Kyogre|Groudon|Ogerpon|Hoopa|Gourgeist|Oricorio|Ursaluna|Lycanroc|Toxtricity|Darmanitan|Giratina|Palkia|Dialga|Silvally)(?:-|$)/i.test(resolvedPokemonName) || /^Indeedee(?:-[FM])?$/i.test(resolvedPokemonName)) return "";
 	return pokedex[baseSpeciesName] ? baseSpeciesName : "";
 }
 
@@ -10573,13 +10655,13 @@ function trainerPartyFormeHtml(entry, formeName, side) {
 	var tooltip = formeName + " forme of " + entry.pokemonName + ", " + label + " BP";
 	var sideClass = side === "left" ? " trainer-pok-forme-left" : " trainer-pok-forme-right";
 	var companionSetId = getTrainerPartyCompanionSetId(entry, formeName);
-	return '<img class="trainer-pok right-side trainer-pok-forme' + sideClass + '" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(formeName)) + '" data-id="' + escapeHtml(companionSetId) + '" data-party-index="' + escapeHtml(entry.indexText) + '" data-species="' + escapeHtml(formeName) + '" alt="' + escapeHtml(tooltip) + '" title="' + escapeHtml(tooltip) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(formeName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
+	return '<img class="trainer-pok right-side trainer-pok-forme' + sideClass + '" draggable="false" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(formeName, companionSetId)) + '" data-id="' + escapeHtml(companionSetId) + '" data-party-index="' + escapeHtml(entry.indexText) + '" data-species="' + escapeHtml(formeName) + '" alt="' + escapeHtml(tooltip) + '" title="' + escapeHtml(tooltip) + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(formeName, companionSetId) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
 }
 
 function trainerPartyMonHtml(entry, isTrainerLead) {
 	var label = "[" + entry.indexText + "]" + entry.fullSetName;
 	var leadClass = isTrainerLead ? " trainer-party-leading" : "";
-	var partyHtml = '<img class="trainer-pok right-side' + leadClass + '" draggable="true" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-party-index="' + escapeHtml(entry.indexText) + '" data-species="' + escapeHtml(entry.pokemonName) + '" title="' + escapeHtml((isTrainerLead ? "Trainer lead. " : "") + label + ", " + label + " BP") + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
+	var partyHtml = '<img class="trainer-pok right-side' + leadClass + '" draggable="true" src="' + escapeHtml(getInitialTrainerSpriteUrlByName(entry.pokemonName, entry.fullSetName)) + '" data-id="' + escapeHtml(entry.fullSetName) + '" data-party-index="' + escapeHtml(entry.indexText) + '" data-species="' + escapeHtml(entry.pokemonName) + '" title="' + escapeHtml((isTrainerLead ? "Trainer lead. " : "") + label + ", " + label + " BP") + '" loading="lazy" decoding="async"' + getPrimaryIconSheetLoadAttr(entry.pokemonName, entry.fullSetName) + ' onerror="applyIconSheetFallbackImage(this, this.getAttribute(\'data-species\'))">';
 	var shouldDisplayFormes = getAppSettings().displayFormes;
 	var baseFormName = shouldDisplayFormes ? getTrainerPartyDisplayBaseFormName(entry) : "";
 	var extraFormName = shouldDisplayFormes ? getTrainerPartyDisplayExtraFormName(entry) : "";
@@ -10826,7 +10908,7 @@ $("input.set-selector").change(function () {
 			formeObj.children("select").find("option").remove().end().append(getSelectOptions([pokemonName], false, 0));
 			formeObj.hide();
 			var topSpriteNode = getTopSpriteNodeForPokeInfo(currentPokeInfo);
-			if (topSpriteNode) setTrainerSpriteImage(topSpriteNode, pokemonName);
+			if (topSpriteNode) setTrainerSpriteImage(topSpriteNode, pokemonName, currentPokeInfo.find("input.set-selector").val());
 		}
 		if (pokemonName === "Greninja" && abilityObj.val() === "Battle Bond") {
 			formeObj.children("select").val("Greninja-Bond").change();
@@ -11117,7 +11199,7 @@ $(".forme").change(function () {
 	}
 	pokeInfo.removeAttr("data-transform-species");
 	var topSpriteNode = getTopSpriteNodeForPokeInfo(pokeInfo);
-	if (topSpriteNode) setTrainerSpriteImage(topSpriteNode, selectedForme);
+	if (topSpriteNode) setTrainerSpriteImage(topSpriteNode, selectedForme, pokeInfo.find("input.set-selector").val());
 	syncInlinePokeSprite(pokeInfo);
 });
 
@@ -12527,7 +12609,7 @@ function addBoxed(poke) {
 	newPoke.className = "trainer-pok left-side";
 	newPoke.loading = "lazy";
 	newPoke.decoding = "async";
-	setTrainerSpriteImage(newPoke, speciesName);
+	setTrainerSpriteImage(newPoke, speciesName, setId);
 	newPoke.dataset.id = setId;
 	newPoke.dataset.species = speciesName;
 	newPoke.addEventListener("dragstart", dragstart_handler);
@@ -12584,7 +12666,7 @@ function get_trainer_poks(trainer_name) {
 
 function topPokemonIcon(fullname, node) {
 	var speciesName = parseSetId(fullname).species || String(fullname || "");
-	setTrainerSpriteImage(node, speciesName);
+	setTrainerSpriteImage(node, speciesName, fullname);
 	if (node && node.id === "p1mon") syncInlinePokeSprite($("#p1"));
 	if (node && node.id === "p2mon") syncInlinePokeSprite($("#p2"));
 }
@@ -12602,8 +12684,8 @@ function selectTrainerPartyCompanionForm(sprite) {
 		formeSelect.val(displayedSpecies).change();
 		return;
 	}
-	setTrainerSpriteImage($("#p2mon").get(0), displayedSpecies);
-	setTrainerSpriteImage($("#p2-inline-sprite").get(0), displayedSpecies);
+	setTrainerSpriteImage($("#p2mon").get(0), displayedSpecies, companionSprite.attr("data-id"));
+	setTrainerSpriteImage($("#p2-inline-sprite").get(0), displayedSpecies, companionSprite.attr("data-id"));
 }
 
 $(document).on('click', '.right-side', function () {
