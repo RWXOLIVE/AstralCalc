@@ -3384,6 +3384,7 @@ function applyPlayerRosterLayout(layout) {
 		}
 	}
 	saveStoredPlayerRosterLayout(normalizedLayout);
+	refreshRosterColorCodesIfEnabled();
 }
 
 function normalizeFragSnapshotPayload(rawPayload) {
@@ -6109,6 +6110,13 @@ function getAeLuaAutoMegaLinkedSetId(sourceSetId, targetSpecies) {
 	return "";
 }
 
+function hasAeLuaMegaSourceMoves(setData) {
+	return !!(setData && Array.isArray(setData.moves) && setData.moves.some(function (move) {
+		var name = String(move || "").trim();
+		return name && name !== "(No Move)";
+	}));
+}
+
 function autoImportAeLuaMegaSets(customsets, layout) {
 	var normalizedLayout = normalizeRosterLayout(layout);
 	var layoutLookup = getAeLuaRosterSetLookup(normalizedLayout);
@@ -6134,6 +6142,7 @@ function autoImportAeLuaMegaSets(customsets, layout) {
 		var megaFormes = getAeLuaMegaFormNames(sourceSpecies);
 		if (!megaFormes.length) continue;
 		var sourceSetData = getAeLuaExistingPokemonSetData(sourceSetId, customsets);
+		if (!hasAeLuaMegaSourceMoves(sourceSetData)) continue;
 		for (var megaIndex = 0; megaIndex < megaFormes.length; megaIndex++) {
 			var megaSpecies = megaFormes[megaIndex];
 			var megaSetLabel = getAeLuaAutoMegaSetLabel(customsets, megaSpecies, sourceSetId,
@@ -6169,19 +6178,30 @@ function autoImportAeLuaMegaSets(customsets, layout) {
 		if (zoneNames[zoneIndex] === "trash") continue;
 		zoneSetIds = normalizedLayout[zoneNames[zoneIndex]] || [];
 		for (sourceIndex = 0; sourceIndex < zoneSetIds.length; sourceIndex++) {
-			liveSourceSetIds[zoneSetIds[sourceIndex]] = true;
+			sourceSetId = zoneSetIds[sourceIndex];
+			var liveSourceData = getAeLuaExistingPokemonSetData(sourceSetId, customsets);
+			if (hasAeLuaMegaSourceMoves(liveSourceData)) liveSourceSetIds[sourceSetId] = true;
 		}
 	}
-	normalizedLayout.boxmega = normalizedLayout.boxmega.filter(function (megaSetId) {
+	var staleMegaSetIds = {};
+	for (zoneIndex = 0; zoneIndex < zoneNames.length; zoneIndex++) {
+		var zoneName = zoneNames[zoneIndex];
+		if (zoneName === "trash") continue;
+		normalizedLayout[zoneName] = normalizedLayout[zoneName].filter(function (megaSetId) {
+			var parsedMega = parseSetId(megaSetId);
+			var megaSetData = customsets[parsedMega.species] && customsets[parsedMega.species][parsedMega.label];
+			if (!megaSetData || !megaSetData[AE_LUA_AUTO_MEGA_SET_FLAG]) return true;
+			if (liveSourceSetIds[megaSetData[AE_LUA_AUTO_MEGA_SOURCE_SET_ID_KEY]]) return true;
+			staleMegaSetIds[megaSetId] = true;
+			return false;
+		});
+	}
+	Object.keys(staleMegaSetIds).forEach(function (megaSetId) {
 		var parsedMega = parseSetId(megaSetId);
-		var megaSetData = customsets[parsedMega.species] && customsets[parsedMega.species][parsedMega.label];
-		if (!megaSetData || !megaSetData[AE_LUA_AUTO_MEGA_SET_FLAG]) return true;
-		if (liveSourceSetIds[megaSetData[AE_LUA_AUTO_MEGA_SOURCE_SET_ID_KEY]]) return true;
-		result.removedSetIds.push(megaSetId);
+		if (result.removedSetIds.indexOf(megaSetId) === -1) result.removedSetIds.push(megaSetId);
 		delete customsets[parsedMega.species][parsedMega.label];
 		if (!Object.keys(customsets[parsedMega.species]).length) delete customsets[parsedMega.species];
 		result.didChangeCustomsets = true;
-		return false;
 	});
 	return result;
 }
@@ -6404,7 +6424,10 @@ function appendAeLuaSetIdsToRosterContainer(setIds, containerId) {
 		applyPrimaryIconSheetIfNeeded(spriteNode, parseSetId(setId).species);
 		appendedCount += 1;
 	}
-	if (appendedCount) saveCurrentPlayerRosterLayout();
+	if (appendedCount) {
+		saveCurrentPlayerRosterLayout();
+		refreshRosterColorCodesIfEnabled();
+	}
 	return appendedCount;
 }
 
@@ -6416,19 +6439,26 @@ function appendAeLuaAutoMegaSetIdsToBox2(setIds) {
 	return appendAeLuaSetIdsToRosterContainer(setIds, "box-poke-listmega");
 }
 
-function removeAeLuaAutoMegaSetIdsFromMegaBox(setIds) {
-	var megaBox = document.getElementById("box-poke-listmega");
-	if (!megaBox || !Array.isArray(setIds) || !setIds.length) return 0;
+function removeAeLuaAutoMegaSetIdsFromRoster(setIds) {
+	if (!Array.isArray(setIds) || !setIds.length) return 0;
+	var customsets = safeJsonParse(localStorage.getItem("customsets"), {});
 	var removedCount = 0;
 	var seenSetIds = {};
 	for (var setIndex = 0; setIndex < setIds.length; setIndex++) {
 		var setId = String(setIds[setIndex] || "").trim();
 		if (!setId || seenSetIds[setId]) continue;
 		seenSetIds[setId] = true;
-		$(megaBox).find(".trainer-pok.left-side").filter(function () {
+		var parsedSet = parseSetId(setId);
+		var keepOne = !!(customsets[parsedSet.species] && customsets[parsedSet.species][parsedSet.label]);
+		$(PLAYER_ROSTER_SPRITE_SELECTOR).filter(function () {
 			return String($(this).attr("data-id") || "") === setId;
-		}).remove().each(function () {
-			removedCount += 1;
+		}).each(function () {
+			if (keepOne) {
+				keepOne = false;
+				return;
+			}
+			$(this).remove();
+			removedCount++;
 		});
 	}
 	if (removedCount) saveCurrentPlayerRosterLayout();
@@ -6443,7 +6473,7 @@ function autoImportMegasForCurrentRoster() {
 		if (typeof updateDex === "function") updateDex(customsets);
 		else localStorage.setItem("customsets", JSON.stringify(customsets));
 	}
-	var removedCount = removeAeLuaAutoMegaSetIdsFromMegaBox(result.removedSetIds);
+	var removedCount = removeAeLuaAutoMegaSetIdsFromRoster(result.removedSetIds);
 	appendAeLuaAutoMegaSetIdsToBox2(result.addedSetIds);
 	if (result.didChangeCustomsets || result.addedSetIds.length || removedCount) {
 		applyPlayerRosterSearchFilter();
@@ -6615,7 +6645,7 @@ function importAeLuaPokemonFromPayload(payload) {
 		if (selectedPlayerSetId === renameRecord.oldSetId) selectedPlayerSetId = renameRecord.newSetId;
 	}
 	appendAeLuaDiscoveredSetIdsToBox(discoveredBoxSetIds);
-	var removedAutoMegaCount = removeAeLuaAutoMegaSetIdsFromMegaBox(autoMegaResult.removedSetIds);
+	var removedAutoMegaCount = removeAeLuaAutoMegaSetIdsFromRoster(autoMegaResult.removedSetIds);
 	appendAeLuaAutoMegaSetIdsToBox2(autoMegaResult.addedSetIds);
 	if (renameRecords.length || autoMegaResult.addedSetIds.length || removedAutoMegaCount) saveCurrentPlayerRosterLayout();
 	if (didChangeBindings) bindings = saveAeLuaTeamBindings(bindings);
@@ -13163,6 +13193,11 @@ function colorCodeUpdate(){
 		
 		
 	}
+}
+function refreshRosterColorCodesIfEnabled() {
+	var showButton = document.getElementById("show-cc");
+	var autoRefresh = document.getElementById("cc-auto-refr");
+	if (showButton && showButton.hidden && autoRefresh && autoRefresh.checked) colorCodeUpdate();
 }
 function showColorCodes(){
 	HideShowCCSettings();

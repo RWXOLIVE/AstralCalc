@@ -713,6 +713,10 @@ $(document).ready(function () {
 		typeof restorePlayerRosterLayoutFromStorage === "function") {
 		restorePlayerRosterLayoutFromStorage({});
 	}
+	if (document.getElementById("box-poke-listmega") && typeof getAppSettings === "function" &&
+		getAppSettings().autoImportMegas && typeof autoImportMegasForCurrentRoster === "function") {
+		autoImportMegasForCurrentRoster();
+	}
 	//adjust the side buttons that collapse the data wished to be hidden
 	setupSideCollapsers();
 });
