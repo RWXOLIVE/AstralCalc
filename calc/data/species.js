@@ -897,7 +897,7 @@ var GSC_PATCH = {
     Butterfree: { bs: { sa: 95, sd: 85 } },
     Caterpie: { bs: { sa: 20, sd: 20 } },
     Chansey: { bs: { sa: 35, sd: 105 }, nfe: true },
-    Charizard: { bs: { sa: 116, sd: 81 } },
+    Charizard: { bs: { sa: 114, sd: 81 } },
     Charmander: { bs: { sa: 60, sd: 50 } },
     Charmeleon: { bs: { sa: 80, sd: 65 } },
     Clefable: { bs: { sa: 85, sd: 90 } },
@@ -7559,7 +7559,6 @@ var SS_PATCH = {
     'Aegislash-Shield': { bs: { df: 140, sd: 140 } },
     Articuno: { otherFormes: ['Articuno-Galar'] },
     Blastoise: { otherFormes: ['Blastoise-Gmax', 'Blastoise-Mega'] },
-    Butterfree: { otherFormes: ['Butterfree-Mega'] },
     Charizard: { otherFormes: ['Charizard-Gmax', 'Charizard-Mega-X', 'Charizard-Mega-Y'] },
     Corsola: { otherFormes: ['Corsola-Galar'] },
     Darmanitan: {
@@ -7569,12 +7568,8 @@ var SS_PATCH = {
     Eevee: { otherFormes: ['Eevee-Gmax', 'Eevee-Starter'] },
     Equilibra: { bs: { hp: 70, at: 90, df: 45, sa: 15, sd: 45, sp: 50 } },
     'Farfetch\u2019d': { otherFormes: ['Farfetch\u2019d-Galar'] },
-    Garbodor: { otherFormes: ['Garbodor-Mega'] },
     Gengar: { otherFormes: ['Gengar-Gmax', 'Gengar-Mega'] },
-    Kingler: { otherFormes: ['Kingler-Mega'] },
-    Lapras: { otherFormes: ['Lapras-Mega'] },
     Linoone: { otherFormes: ['Linoone-Galar'] },
-    Machamp: { otherFormes: ['Machamp-Mega'] },
     Melmetal: { otherFormes: ['Melmetal-Gmax'] },
     Meowth: { otherFormes: ['Meowth-Alola', 'Meowth-Galar', 'Meowth-Gmax'] },
     Moltres: { otherFormes: ['Moltres-Galar'] },
@@ -7603,7 +7598,6 @@ var SS_PATCH = {
     Slowbro: { otherFormes: ['Slowbro-Galar', 'Slowbro-Mega'] },
     Slowking: { otherFormes: ['Slowking-Galar'] },
     Slowpoke: { otherFormes: ['Slowpoke-Galar'] },
-    Snorlax: { otherFormes: ['Snorlax-Mega'] },
     Stunfisk: { otherFormes: ['Stunfisk-Galar'] },
     Venusaur: { otherFormes: ['Venusaur-Gmax', 'Venusaur-Mega'] },
     Voodoom: { bs: { hp: 50, at: 85, df: 55, sa: 65, sd: 65, sp: 90 } },
@@ -7706,13 +7700,6 @@ var SS_PATCH = {
         bs: { hp: 69, at: 90, df: 60, sa: 90, sd: 60, sp: 121 },
         weightkg: 34,
         abilities: { 0: 'Strong Jaw' }
-    },
-    'Butterfree-Mega': {
-        types: ['Bug', 'Psychic'],
-        bs: { hp: 70, at: 60, df: 60, sa: 130, sd: 80, sp: 140 },
-        weightkg: 64,
-        abilities: { 0: 'Tinted Lens' },
-        baseSpecies: 'Butterfree'
     },
     Calyrex: {
         types: ['Psychic', 'Grass'],
@@ -8075,13 +8062,6 @@ var SS_PATCH = {
         weightkg: 42,
         abilities: { 0: 'Shield Dust' }
     },
-    'Garbodor-Mega': {
-        types: ['Poison', 'Steel'],
-        bs: { hp: 100, at: 135, df: 145, sa: 80, sd: 105, sp: 47 },
-        weightkg: 214,
-        abilities: { 0: 'Corrosion' },
-        baseSpecies: 'Garbodor'
-    },
     'Gengar-Gmax': {
         types: ['Ghost', 'Poison'],
         bs: { hp: 60, at: 65, df: 60, sa: 130, sd: 75, sp: 110 },
@@ -8199,26 +8179,12 @@ var SS_PATCH = {
         abilities: { 0: 'Torrent' },
         baseSpecies: 'Inteleon'
     },
-    'Kingler-Mega': {
-        types: ['Water', 'Steel'],
-        bs: { hp: 55, at: 155, df: 130, sa: 50, sd: 65, sp: 100 },
-        weightkg: 120,
-        abilities: { 0: 'Tough Claws' },
-        baseSpecies: 'Kingler'
-    },
     'Kubfu': {
         types: ['Fighting'],
         bs: { hp: 60, at: 90, df: 60, sa: 53, sd: 50, sp: 72 },
         weightkg: 12,
         nfe: true,
         abilities: { 0: 'Inner Focus' }
-    },
-    'Lapras-Mega': {
-        types: ['Water', 'Ice'],
-        bs: { hp: 130, at: 110, df: 90, sa: 120, sd: 110, sp: 75 },
-        weightkg: 440,
-        abilities: { 0: 'Liquid Voice' },
-        baseSpecies: 'Lapras'
     },
     'Linoone-Galar': {
         types: ['Dark', 'Normal'],
@@ -8236,13 +8202,6 @@ var SS_PATCH = {
         weightkg: 80.5,
         gender: 'N',
         abilities: { 0: 'Soul-Heart' }
-    },
-    'Machamp-Mega': {
-        types: ['Fighting'],
-        bs: { hp: 90, at: 155, df: 95, sa: 85, sd: 105, sp: 75 },
-        weightkg: 260,
-        abilities: { 0: 'No Guard' },
-        baseSpecies: 'Machamp'
     },
     'Melmetal-Gmax': {
         types: ['Steel'],
@@ -8571,13 +8530,6 @@ var SS_PATCH = {
         abilities: { 0: 'Shield Dust' },
         nfe: true
     },
-    'Snorlax-Mega': {
-        types: ['Normal', 'Grass'],
-        bs: { hp: 160, at: 160, df: 75, sa: 75, sd: 140, sp: 30 },
-        weightkg: 9200,
-        abilities: { 0: 'Thick Fat' },
-        baseSpecies: 'Snorlax'
-    },
     Sobble: {
         types: ['Water'],
         bs: { hp: 50, at: 40, df: 40, sa: 70, sd: 40, sp: 70 },
@@ -8801,7 +8753,7 @@ var SS_PATCH = {
 var SS = (0, util_1.extend)(true, {}, SM, SS_PATCH);
 var PLA_PATCH = {
     Arcanine: { otherFormes: ['Arcanine-Hisui'] },
-    Avalugg: { otherFormes: ['Avalugg-Hisui'] },
+    Avalugg: { otherFormes: ['Avalugg-Hisui', 'Avalugg-Black-Ice', 'Avalugg-Hisui-Black-Ice'] },
     Basculin: { otherFormes: ['Basculin-Blue-Striped', 'Basculin-White-Striped'] },
     Braviary: { otherFormes: ['Braviary-Hisui'] },
     Decidueye: { otherFormes: ['Decidueye-Hisui'] },
@@ -9025,8 +8977,268 @@ var PLA_PATCH = {
     }
 };
 var SV_PATCH = {
+    Bergmite: { otherFormes: ['Bergmite-Black-Ice'] },
+    Meowth: { otherFormes: ['Meowth-Alola', 'Meowth-Galar', 'Meowth-Galar-Rose-Gold', 'Meowth-Gmax'] },
+    Perrserker: { otherFormes: ['Perrserker-Rose-Gold'] },
+    Sandshrew: { otherFormes: ['Sandshrew-Alola', 'Sandshrew-Alola-Black-Ice'] },
+    Sandslash: { otherFormes: ['Sandslash-Alola', 'Sandslash-Alola-Black-Ice'] },
+    'Avalugg-Black-Ice': {
+        types: ['Ice'],
+        bs: { hp: 95, at: 117, df: 184, sa: 44, sd: 46, sp: 28 },
+        weightkg: 505,
+        abilities: { 0: 'Clear Body' },
+        baseSpecies: 'Avalugg'
+    },
+    'Avalugg-Hisui-Black-Ice': {
+        types: ['Ice', 'Rock'],
+        bs: { hp: 95, at: 127, df: 184, sa: 34, sd: 36, sp: 38 },
+        weightkg: 262.4,
+        abilities: { 0: 'Solid Rock' },
+        baseSpecies: 'Avalugg'
+    },
+    'Bergmite-Black-Ice': {
+        types: ['Ice'],
+        bs: { hp: 55, at: 69, df: 85, sa: 32, sd: 35, sp: 28 },
+        weightkg: 99.5,
+        abilities: { 0: 'Solid Rock' },
+        baseSpecies: 'Bergmite',
+        nfe: true
+    },
+    'Meowth-Galar-Rose-Gold': {
+        types: ['Steel'],
+        bs: { hp: 50, at: 65, df: 55, sa: 40, sd: 40, sp: 40 },
+        weightkg: 7.5,
+        abilities: { 0: 'Battle Armor' },
+        baseSpecies: 'Meowth',
+        nfe: true
+    },
+    'Perrserker-Rose-Gold': {
+        types: ['Steel'],
+        bs: { hp: 70, at: 110, df: 100, sa: 50, sd: 60, sp: 50 },
+        weightkg: 28,
+        abilities: { 0: 'Battle Armor' },
+        baseSpecies: 'Perrserker'
+    },
+    'Sandshrew-Alola-Black-Ice': {
+        types: ['Ice', 'Steel'],
+        bs: { hp: 50, at: 75, df: 90, sa: 10, sd: 35, sp: 40 },
+        weightkg: 40,
+        abilities: { 0: 'Sturdy' },
+        baseSpecies: 'Sandshrew',
+        nfe: true
+    },
+    'Sandslash-Alola-Black-Ice': {
+        types: ['Ice', 'Steel'],
+        bs: { hp: 75, at: 105, df: 125, sa: 35, sd: 75, sp: 75 },
+        weightkg: 55,
+        abilities: { 0: 'Sturdy' },
+        baseSpecies: 'Sandslash'
+    },
+    Flabébé: { otherFormes: ['Flabébé-Black', 'Flabébé-Green', 'Flabébé-Pink', 'Flabébé-Purple'] },
+    Floette: { otherFormes: ['Floette-Eternal', 'Floette-Black', 'Floette-Green', 'Floette-Pink', 'Floette-Purple'] },
+    Florges: { otherFormes: ['Florges-Black', 'Florges-Green', 'Florges-Pink', 'Florges-Purple'] },
+    Lotad: { otherFormes: ['Lotad-Brown', 'Lotad-DarkGreen', 'Lotad-Purple'] },
+    Lombre: { otherFormes: ['Lombre-Brown', 'Lombre-DarkGreen', 'Lombre-Purple'] },
+    Ludicolo: { otherFormes: ['Ludicolo-Brown', 'Ludicolo-DarkGreen', 'Ludicolo-Purple'] },
+    'Flabébé-Black': {
+        types: ['Fairy'],
+        bs: { hp: 44, at: 38, df: 39, sa: 61, sd: 79, sp: 42 },
+        weightkg: 0.1,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Flabébé',
+        nfe: true,
+        gender: 'F'
+    },
+    'Flabébé-Green': {
+        types: ['Fairy'],
+        bs: { hp: 44, at: 38, df: 39, sa: 61, sd: 79, sp: 42 },
+        weightkg: 0.1,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Flabébé',
+        nfe: true,
+        gender: 'F'
+    },
+    'Flabébé-Pink': {
+        types: ['Fairy'],
+        bs: { hp: 44, at: 38, df: 39, sa: 61, sd: 79, sp: 42 },
+        weightkg: 0.1,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Flabébé',
+        nfe: true,
+        gender: 'F'
+    },
+    'Flabébé-Purple': {
+        types: ['Fairy'],
+        bs: { hp: 44, at: 38, df: 39, sa: 61, sd: 79, sp: 42 },
+        weightkg: 0.1,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Flabébé',
+        nfe: true,
+        gender: 'F'
+    },
+    'Floette-Black': {
+        types: ['Fairy'],
+        bs: { hp: 54, at: 45, df: 47, sa: 75, sd: 98, sp: 52 },
+        weightkg: 0.9,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Floette',
+        nfe: true,
+        gender: 'F'
+    },
+    'Floette-Green': {
+        types: ['Fairy'],
+        bs: { hp: 54, at: 45, df: 47, sa: 75, sd: 98, sp: 52 },
+        weightkg: 0.9,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Floette',
+        nfe: true,
+        gender: 'F'
+    },
+    'Floette-Pink': {
+        types: ['Fairy'],
+        bs: { hp: 54, at: 45, df: 47, sa: 75, sd: 98, sp: 52 },
+        weightkg: 0.9,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Floette',
+        nfe: true,
+        gender: 'F'
+    },
+    'Floette-Purple': {
+        types: ['Fairy'],
+        bs: { hp: 54, at: 45, df: 47, sa: 75, sd: 98, sp: 52 },
+        weightkg: 0.9,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Floette',
+        nfe: true,
+        gender: 'F'
+    },
+    'Florges-Black': {
+        types: ['Fairy'],
+        bs: { hp: 78, at: 65, df: 68, sa: 112, sd: 154, sp: 75 },
+        weightkg: 10,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Florges',
+        gender: 'F'
+    },
+    'Florges-Green': {
+        types: ['Fairy'],
+        bs: { hp: 78, at: 65, df: 68, sa: 112, sd: 154, sp: 75 },
+        weightkg: 10,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Florges',
+        gender: 'F'
+    },
+    'Florges-Pink': {
+        types: ['Fairy'],
+        bs: { hp: 78, at: 65, df: 68, sa: 112, sd: 154, sp: 75 },
+        weightkg: 10,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Florges',
+        gender: 'F'
+    },
+    'Florges-Purple': {
+        types: ['Fairy'],
+        bs: { hp: 78, at: 65, df: 68, sa: 112, sd: 154, sp: 75 },
+        weightkg: 10,
+        abilities: { 0: 'Floral Payload' },
+        baseSpecies: 'Florges',
+        gender: 'F'
+    },
+    'Gholdengo-Bronze': {
+        types: ['Steel', 'Ghost'],
+        bs: { hp: 87, at: 60, df: 95, sa: 133, sd: 91, sp: 84 },
+        weightkg: 30,
+        abilities: { 0: 'Good as Gold' },
+        baseSpecies: 'Gholdengo',
+        gender: 'N'
+    },
+    'Gholdengo-Oxidized': {
+        types: ['Steel', 'Ghost'],
+        bs: { hp: 87, at: 60, df: 95, sa: 133, sd: 91, sp: 84 },
+        weightkg: 30,
+        abilities: { 0: 'Good as Gold' },
+        baseSpecies: 'Gholdengo',
+        gender: 'N'
+    },
+    'Gholdengo-Silver': {
+        types: ['Steel', 'Ghost'],
+        bs: { hp: 87, at: 60, df: 95, sa: 133, sd: 91, sp: 84 },
+        weightkg: 30,
+        abilities: { 0: 'Good as Gold' },
+        baseSpecies: 'Gholdengo',
+        gender: 'N'
+    },
+    'Lotad-Brown': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 40, at: 30, df: 30, sa: 40, sd: 50, sp: 30 },
+        weightkg: 2.6,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lotad',
+        nfe: true
+    },
+    'Lotad-DarkGreen': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 40, at: 30, df: 30, sa: 40, sd: 50, sp: 30 },
+        weightkg: 2.6,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lotad',
+        nfe: true
+    },
+    'Lotad-Purple': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 40, at: 30, df: 30, sa: 40, sd: 50, sp: 30 },
+        weightkg: 2.6,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lotad',
+        nfe: true
+    },
+    'Lombre-Brown': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 60, at: 50, df: 50, sa: 60, sd: 70, sp: 50 },
+        weightkg: 32.5,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lombre',
+        nfe: true
+    },
+    'Lombre-DarkGreen': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 60, at: 50, df: 50, sa: 60, sd: 70, sp: 50 },
+        weightkg: 32.5,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lombre',
+        nfe: true
+    },
+    'Lombre-Purple': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 60, at: 50, df: 50, sa: 60, sd: 70, sp: 50 },
+        weightkg: 32.5,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Lombre',
+        nfe: true
+    },
+    'Ludicolo-Brown': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 80, at: 70, df: 70, sa: 90, sd: 100, sp: 70 },
+        weightkg: 55,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Ludicolo'
+    },
+    'Ludicolo-DarkGreen': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 80, at: 70, df: 70, sa: 90, sd: 100, sp: 70 },
+        weightkg: 55,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Ludicolo'
+    },
+    'Ludicolo-Purple': {
+        types: ['Water', 'Grass'],
+        bs: { hp: 80, at: 70, df: 70, sa: 90, sd: 100, sp: 70 },
+        weightkg: 55,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Ludicolo'
+    },
     Rotom: { otherFormes: ['Rotom-Fan', 'Rotom-Frost', 'Rotom-Heat', 'Rotom-Mow', 'Rotom-Stereo', 'Rotom-Wash'] },
-    Snorlax: { otherFormes: ['Snorlax-Mega', 'Mosslax'] },
+    Snorlax: { otherFormes: ['Mosslax'] },
     Bisharp: { nfe: true },
     Cresselia: { bs: { hp: 120, at: 70, df: 110, sa: 75, sd: 120, sp: 85 } },
     Dunsparce: { nfe: true },
@@ -9316,7 +9528,8 @@ var SV_PATCH = {
         bs: { hp: 87, at: 60, df: 95, sa: 133, sd: 91, sp: 84 },
         weightkg: 30,
         gender: 'N',
-        abilities: { 0: 'Good as Gold' }
+        abilities: { 0: 'Good as Gold' },
+        otherFormes: ['Gholdengo-Bronze', 'Gholdengo-Oxidized', 'Gholdengo-Silver']
     },
     Gimmighoul: {
         types: ['Ghost'],

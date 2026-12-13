@@ -537,16 +537,35 @@ function updateDex(customsets) {
 	localStorage.customsets = JSON.stringify(customsets);
 }
 
+function resolveImportedSpeciesName(rawName) {
+	var name = String(rawName || "").trim();
+	if (calc.SPECIES[9][name] !== undefined) return name;
+	var flowerForm = name.match(/^(Flabebe|Floette|Florges)-(Black|Green|Pink|Purple)(?:-Flower)?$/i);
+	if (flowerForm) {
+		var targetId = (flowerForm[1] + flowerForm[2]).toLowerCase();
+		for (var speciesName in calc.SPECIES[9]) {
+			if (!Object.prototype.hasOwnProperty.call(calc.SPECIES[9], speciesName)) continue;
+			var speciesId = speciesName.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+				.toLowerCase().replace(/[^a-z0-9]/g, "");
+			if (speciesId === targetId) return speciesName;
+		}
+	}
+	var legacyName = checkExeptions(name);
+	return calc.SPECIES[9][legacyName] !== undefined ? legacyName : "";
+}
+
 function addSets(pokes, name) {
-	var rows = pokes.split("\n");
+	var rows = pokes.split("\n").filter(function (row) {
+		return !/^Met Location\s*:/i.test(row.trim());
+	});
 	var currentRow;
 	var currentPoke;
 	var addedpokes = 0;
 	for (var i = 0; i < rows.length; i++) {
 		currentRow = rows[i].split(/[()@]/);
 		for (var j = 0; j < currentRow.length; j++) {
-			currentRow[j] = checkExeptions(currentRow[j].trim());
-			if (calc.SPECIES[9][currentRow[j].trim()] !== undefined) {
+			currentRow[j] = resolveImportedSpeciesName(currentRow[j]);
+			if (currentRow[j]) {
 				currentPoke = cloneImportedSpecies(calc.SPECIES[9][currentRow[j].trim()]);
 				currentPoke.name = currentRow[j].trim();
 				currentPoke.item = getItem(currentRow, j + 1);
@@ -689,6 +708,10 @@ $(document).ready(function () {
 		$(allPokemon("#importedSetsOptions")).css("display", "inline");
 	} else if (!$("input.set-selector").first().data("select2")) {
 		loadDefaultLists();
+	}
+	if (!localStorage.customsets && localStorage.getItem("astralCalcPlayerRosterLayout") &&
+		typeof restorePlayerRosterLayoutFromStorage === "function") {
+		restorePlayerRosterLayoutFromStorage({});
 	}
 	//adjust the side buttons that collapse the data wished to be hidden
 	setupSideCollapsers();

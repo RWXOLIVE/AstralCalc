@@ -2528,6 +2528,68 @@ table.field {
     min-height: 30px;
 }
 
+.player-roster-box-section > legend {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    width: 100%;
+}
+
+#player-roster-boxes .player-roster-box-section > legend > span:first-child {
+    width: auto;
+    max-width: calc(100% - 108px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#player-roster-boxes .player-roster-box-controls {
+    position: absolute;
+    right: 0;
+    display: flex;
+    width: auto;
+    gap: 2px;
+}
+
+.player-roster-box-control {
+    border: 0;
+    border-radius: 3px;
+    background: #555;
+    color: #fff;
+    cursor: pointer;
+    min-width: 20px;
+    height: 20px;
+    line-height: 18px;
+    padding: 0 2px;
+}
+
+.player-roster-box-control:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.player-roster-box-control[data-box-action="remove"]:hover {
+    background: #722323;
+}
+
+.roster-trash-section {
+    position: relative;
+    padding-right: 32px;
+}
+
+.roster-add-box {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 22px;
+}
+
 .team-right-section,
 .tag-partner-section {
     margin-top: 8px;

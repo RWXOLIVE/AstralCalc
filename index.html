@@ -6,7 +6,7 @@
     <link rel="icon" type="image/gif" href="img/totodile.gif"  >
     <title>Astral Emerald Damage Calculator</title>
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css" />
-    <link type="text/css" rel="stylesheet" href="./css/main.css?2321d977" />
+    <link type="text/css" rel="stylesheet" href="./css/main.css?3f51179b" />
     <link type="text/css" rel="stylesheet" href="./css/vendor/bootstrap.css" />
     <link type="text/css" rel="stylesheet" href="./css/dark-theme.css" id="dark-theme-styles">
     <link rel="stylesheet" href="./css/gen5-ui.css" />
@@ -828,28 +828,31 @@
                     </div>
                 </div>
                 <hr>
-                <div>
-                    <legend align="center">Box</legend>
-                    <div id="box-poke-list" class="box-poke dropzone">
+                <div id="player-roster-boxes">
+                    <div data-roster-zone="box">
+                        <legend align="center">Box</legend>
+                        <div id="box-poke-list" class="box-poke dropzone">
+                        </div>
                     </div>
-                </div>
-                <div>
-                    <legend align="center">Box 2</legend>
-                    <div id="box-poke-list2" class="box-poke dropzone">
+                    <div data-roster-zone="box2">
+                        <legend align="center">Box 2</legend>
+                        <div id="box-poke-list2" class="box-poke dropzone">
+                        </div>
                     </div>
-                </div>
-                <div>
-                    <legend align="center">Mega Pokemon</legend>
-                    <div id="box-poke-listmega" class="box-poke dropzone">
+                    <div data-roster-zone="boxmega">
+                        <legend align="center">Mega Pokemon</legend>
+                        <div id="box-poke-listmega" class="box-poke dropzone">
+                        </div>
                     </div>
                 </div>
                 <hr>
-                <div>
+                <div class="roster-trash-section">
                     <legend align="center">Trash</legend>
                     <div id="trash-box" class="box-poke dropzone">
                     </div>
                     <button class="deadzone" id="trash-pok">Remove Pokémon from the trash</button>
                     <button class="deadzone" id="clearSets">Remove Pokémon from all boxes</button>
+                    <button type="button" class="btn roster-add-box" id="add-player-box" title="Add a named box" aria-label="Add a named box">+</button>
                 </div>
                 <hr>
                 <div>
@@ -2085,7 +2088,7 @@
     </script>
     <script type="text/javascript" src="./calc/util.js?51463f0d"></script>
     <script type="text/javascript" src="./calc/stats.js?a9e37d1a"></script>
-    <script type="text/javascript" src="./calc/data/species.js?27fe8f02"></script>
+    <script type="text/javascript" src="./calc/data/species.js?0e42d6f4"></script>
 	<script type="text/javascript" src="./js/data/sets/gen9.js?1f40e789"></script>
     <script type="text/javascript" src="./js/data/sets/gen8.js?ecf43658"></script>
     <script type="text/javascript" src="./js/data/sets/gen7.js?78168bde"></script>
@@ -2100,7 +2103,7 @@
     <script type="text/javascript" src="./calc/data/abilities.js?2778f83f"></script>
     <script type="text/javascript" src="./calc/data/moves.js?ab36701b"></script>
     <script type="text/javascript" src="./calc/data/items.js?6595cf6c"></script>
-    <script type="text/javascript" src="./calc/data/index.js?abecbd82"></script>
+    <script type="text/javascript" src="./calc/data/index.js?083d2bc9"></script>
     <script type="text/javascript" src="./calc/move.js?5a4ba07d"></script>
     <script type="text/javascript" src="./calc/pokemon.js?a155eb0e"></script>
     <script type="text/javascript" src="./calc/field.js?e383196b"></script>
@@ -2115,18 +2118,18 @@
     <script type="text/javascript" src="./calc/desc.js?2bdeb389"></script>
     <script type="text/javascript" src="./calc/result.js?ebd561a9"></script>
     <script type="text/javascript" src="./calc/adaptable.js?92e49194"></script>
-    <script type="text/javascript" src="./calc/index.js?0b1745b9"></script>
+    <script type="text/javascript" src="./calc/index.js?2377cbc8"></script>
     <script type="text/javascript" src="./js/spritedata.js?3546f0a3"></script>
     <script type="text/javascript" src="./js/data/frags_splits.js?7a18a17a"></script>
     <script type="text/javascript" src="./js/data/move_info_lookup.js?12b8d14e"></script>
     <script type="text/javascript" src="./js/item_sprites.js?87fc8fb0"></script>
-    <script src="./js/astral_sync.js?90fe34a9"></script>
-    <script type="text/javascript" src="./js/shared_controls.js?16d98044"></script>
+    <script src="./js/astral_sync.js?8e945d20"></script>
+    <script type="text/javascript" src="./js/shared_controls.js?009fb8da"></script>
     <script src="./js/astral_sync_ui.js?b416cbd6"></script>
     <script type="text/javascript" src="./js/switch_in_predictor.js?b486b9b9"></script>
     <script type="text/javascript" src="./js/switch_in_gate.js?acd63663"></script>
     <script type="text/javascript" src="./js/index_randoms_controls.js?a5b743f9"></script>
-    <script type="text/javascript" src="./js/moveset_import.js?c1cf509a"></script>
+    <script type="text/javascript" src="./js/moveset_import.js?42af0ad3"></script>
 </div>
 
 <div class="credits">Modification by ForwardFeed Originaly Created by Honko, maintained by Austin and Kris, Special thanks to Hzla

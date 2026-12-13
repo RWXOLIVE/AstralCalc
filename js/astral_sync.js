@@ -85,6 +85,23 @@
 	function integer(value, min, max) {
 		return typeof value === "number" && isFinite(value) && Math.floor(value) === value && value >= min && value <= max;
 	}
+	function hiddenPowerMoveName(name, mon, moves) {
+		if (typeof name !== "string") return "";
+		var match = name.trim().match(/^(?:Hidden Power|HP)(?:\s+([A-Za-z]+))?$/i);
+		if (!match) return "";
+		var type = match[1];
+		if (!type) {
+			var ivs = mon.ivs;
+			if (!record(ivs) || !["hp", "atk", "def", "spe", "spa", "spd"].every(function (stat) {
+				return integer(ivs[stat], 0, 31);
+			})) return "";
+			var typeIndex = Math.floor(((ivs.hp % 2) + 2 * (ivs.atk % 2) + 4 * (ivs.def % 2) +
+				8 * (ivs.spe % 2) + 16 * (ivs.spa % 2) + 32 * (ivs.spd % 2)) * 5 / 21);
+			type = ["Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel",
+				"Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark"][typeIndex];
+		}
+		return lookup("HP " + type, moves);
+	}
 	function convert(mon, location, slot, adapter, warnings) {
 		if (!record(mon)) {
 			if (mon !== null) warnings.push(location + " slot " + slot + ": malformed Pokemon");
@@ -136,7 +153,7 @@
 		for (var i = 0; i < 4; i++) {
 			var move = slottedMoves[i];
 			var name = record(move) ? move.name : move;
-			var resolvedMove = lookup(name, adapter.moves);
+			var resolvedMove = hiddenPowerMoveName(name, mon, adapter.moves) || lookup(name, adapter.moves);
 			if (!resolvedMove && name) warnings.push(location + " slot " + slot + ": unknown move=" + String(name));
 			safe.moves.push(resolvedMove || "(No Move)");
 			pp.push(record(move) && integer(move.pp, 0, 99) && integer(move.maxPP, 1, 99) && move.pp <= move.maxPP ?
@@ -222,7 +239,9 @@
 		return next;
 	}
 	function mergeRosterLayout(layout, previous, next) {
-		var zones = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+		var zones = ["team", "teamRight", "box", "box2", "boxmega", "trash"].concat(
+			Object.keys(layout || {}).filter(function (key) { return /^boxCustom[1-9]\d*$/.test(key); })
+		);
 		var merged = {};
 		var priorIds = {};
 		(previous.party || []).concat(previous.pc || []).forEach(function (entry) {

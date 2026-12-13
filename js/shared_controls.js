@@ -968,6 +968,7 @@ var TRAINER_FIELD_LOCKS_STORAGE_KEY = "astralCalcTrainerFieldLocks";
 var FIELD_LOCK_GLOBAL_KEY = "global";
 var LAST_ENCOUNTER_STORAGE_KEY = "astralCalcLastEncounter";
 var PLAYER_ROSTER_LAYOUT_STORAGE_KEY = "astralCalcPlayerRosterLayout";
+var PLAYER_ROSTER_BOXES_STORAGE_KEY = "astralCalcPlayerRosterBoxes";
 var CALC_SIDE_PANEL_MIN_WIDTH_PX = 360;
 var CALC_SIDE_PANEL_MAX_WIDTH_VW = 96;
 var CALC_SIDE_PANEL_MIN_MAIN_WIDTH_PX = 620;
@@ -1159,7 +1160,7 @@ var isRestoringLastEncounterSelection = false;
 var isBootstrappingLastEncounterSelection = true;
 var calcSidePanelResizeState = null;
 var calcSideResizeCaptureNode = null;
-var PLAYER_ROSTER_SPRITE_SELECTOR = "#team-poke-list .trainer-pok.left-side, #team-right-poke-list .trainer-pok.left-side, #box-poke-list .trainer-pok.left-side, #box-poke-list2 .trainer-pok.left-side, #box-poke-listmega .trainer-pok.left-side, #trash-box .trainer-pok.left-side";
+var PLAYER_ROSTER_SPRITE_SELECTOR = "#player-roster-region .dropzone .trainer-pok.left-side";
 var PLAYER_ROSTER_SORTABLE_CONTAINER_IDS = [
 	"team-poke-list", "team-right-poke-list", "box-poke-list", "box-poke-list2", "box-poke-listmega", "trash-box"
 ];
@@ -3049,6 +3050,148 @@ function deepCloneJsonValue(value, fallbackValue) {
 	}
 }
 
+function getPlayerRosterBoxes() {
+	var defaults = [
+		{key: "box", name: "Box"},
+		{key: "box2", name: "Box 2"},
+		{key: "boxmega", name: "Mega Pokemon"}
+	];
+	var stored = safeJsonParse(localStorage.getItem(PLAYER_ROSTER_BOXES_STORAGE_KEY), []);
+	if (!Array.isArray(stored)) stored = [];
+	var boxes = [];
+	var seen = {};
+	for (var i = 0; i < stored.length; i++) {
+		var entry = stored[i] || {};
+		var key = String(entry.key || "");
+		if (!/^(box|box2|boxmega|boxCustom[1-9]\d*)$/.test(key) || seen[key]) continue;
+		seen[key] = true;
+		boxes.push({key: key, name: String(entry.name || "").trim().slice(0, 40) || key});
+	}
+	for (i = 0; i < defaults.length; i++) {
+		if (!seen[defaults[i].key]) boxes.push(defaults[i]);
+	}
+	return boxes;
+}
+
+function savePlayerRosterBoxes(boxes) {
+	localStorage.setItem(PLAYER_ROSTER_BOXES_STORAGE_KEY, JSON.stringify(boxes));
+}
+
+function getPlayerRosterZoneKeys() {
+	return ["team", "teamRight"].concat(getPlayerRosterBoxes().map(function (box) {
+		return box.key;
+	}), ["trash"]);
+}
+
+function getPlayerRosterBoxContainerId(key) {
+	return {box: "box-poke-list", box2: "box-poke-list2", boxmega: "box-poke-listmega"}[key] ||
+		"box-poke-list-" + key;
+}
+
+function bindPlayerRosterDropzone(dropzone) {
+	dropzone.ondragenter = handleDragEnter;
+	dropzone.ondragleave = handleDragLeave;
+	dropzone.ondrop = drop;
+	dropzone.ondragover = allowDrop;
+	if (fragSheetAutoObserver) fragSheetAutoObserver.observe(dropzone, {childList: true});
+}
+
+function renderPlayerRosterBoxes() {
+	var host = document.getElementById("player-roster-boxes");
+	if (!host) return;
+	var boxes = getPlayerRosterBoxes();
+	for (var i = 0; i < boxes.length; i++) {
+		var box = boxes[i];
+		var section = Array.prototype.find.call(host.children, function (child) {
+			return child.dataset && child.dataset.rosterZone === box.key;
+		});
+		if (!section) {
+			section = document.createElement("div");
+			section.dataset.rosterZone = box.key;
+			section.innerHTML = '<legend align="center"></legend><div class="box-poke dropzone"></div>';
+			section.querySelector(".box-poke").id = getPlayerRosterBoxContainerId(box.key);
+			bindPlayerRosterDropzone(section.querySelector(".dropzone"));
+		}
+		section.classList.add("player-roster-box-section");
+		var legend = section.querySelector("legend");
+		legend.textContent = "";
+		var title = document.createElement("span");
+		title.textContent = box.name;
+		legend.appendChild(title);
+		var controls = document.createElement("span");
+		controls.className = "player-roster-box-controls";
+		var boxActions = [["rename", "Rename box", "✎"], ["up", "Move box up", "↑"], ["down", "Move box down", "↓"]];
+		if (/^boxCustom/.test(box.key)) boxActions.push(["remove", "Remove box", "×"]);
+		boxActions.forEach(function (item) {
+			var button = document.createElement("button");
+			button.type = "button";
+			button.className = "player-roster-box-control";
+			button.dataset.boxAction = item[0];
+			button.dataset.boxKey = box.key;
+			button.title = item[1];
+			button.setAttribute("aria-label", item[1] + " " + box.name);
+			button.textContent = item[2];
+			if (item[0] === "up" && i === 0 || item[0] === "down" && i === boxes.length - 1) button.disabled = true;
+			controls.appendChild(button);
+		});
+		legend.appendChild(controls);
+		host.appendChild(section);
+	}
+}
+
+function bindPlayerRosterBoxControls() {
+	var host = document.getElementById("player-roster-boxes");
+	var addButton = document.getElementById("add-player-box");
+	if (!host || !addButton) return;
+	addButton.addEventListener("click", function () {
+		var boxes = getPlayerRosterBoxes();
+		var next = 1;
+		while (boxes.some(function (box) { return box.key === "boxCustom" + next; })) next++;
+		var name = window.prompt("Name the new box", "Box " + (boxes.length + 1));
+		if (name === null || !name.trim()) return;
+		boxes.push({key: "boxCustom" + next, name: name.trim().slice(0, 40)});
+		savePlayerRosterBoxes(boxes);
+		renderPlayerRosterBoxes();
+		saveCurrentPlayerRosterLayout();
+	});
+	host.addEventListener("click", function (event) {
+		var button = event.target.closest(".player-roster-box-control");
+		if (!button) return;
+		var boxes = getPlayerRosterBoxes();
+		var index = boxes.findIndex(function (box) { return box.key === button.dataset.boxKey; });
+		if (index < 0) return;
+		if (button.dataset.boxAction === "remove") {
+			if (!/^boxCustom/.test(boxes[index].key)) return;
+			var section = button.closest(".player-roster-box-section");
+			var source = section && section.querySelector(".box-poke");
+			var destination = document.getElementById("box-poke-list");
+			if (!source || !destination) return;
+			if (source.children.length && !window.confirm("Remove " + boxes[index].name + "? Its Pokémon will move to Box.")) return;
+			while (source.firstChild) destination.appendChild(source.firstChild);
+			boxes.splice(index, 1);
+			savePlayerRosterBoxes(boxes);
+			section.remove();
+			renderPlayerRosterBoxes();
+			saveCurrentPlayerRosterLayout();
+			applyPlayerRosterSearchFilter();
+			return;
+		}
+		if (button.dataset.boxAction === "rename") {
+			var name = window.prompt("Name this box", boxes[index].name);
+			if (name === null || !name.trim()) return;
+			boxes[index].name = name.trim().slice(0, 40);
+		} else {
+			var other = index + (button.dataset.boxAction === "up" ? -1 : 1);
+			if (other < 0 || other >= boxes.length) return;
+			var previous = boxes[index];
+			boxes[index] = boxes[other];
+			boxes[other] = previous;
+		}
+		savePlayerRosterBoxes(boxes);
+		renderPlayerRosterBoxes();
+	});
+}
+
 function collectRosterSetIdsFromContainer(containerId) {
 	var ids = [];
 	var container = document.getElementById(containerId);
@@ -3061,7 +3204,7 @@ function collectRosterSetIdsFromContainer(containerId) {
 }
 
 function collectPlayerRosterLayout() {
-	return {
+	var layout = {
 		team: collectRosterSetIdsFromContainer("team-poke-list"),
 		teamRight: collectRosterSetIdsFromContainer("team-right-poke-list"),
 		box: collectRosterSetIdsFromContainer("box-poke-list"),
@@ -3069,6 +3212,10 @@ function collectPlayerRosterLayout() {
 		boxmega: collectRosterSetIdsFromContainer("box-poke-listmega"),
 		trash: collectRosterSetIdsFromContainer("trash-box")
 	};
+	getPlayerRosterBoxes().forEach(function (box) {
+		if (/^boxCustom/.test(box.key)) layout[box.key] = collectRosterSetIdsFromContainer(getPlayerRosterBoxContainerId(box.key));
+	});
+	return layout;
 }
 
 function normalizeRosterLayout(rawLayout) {
@@ -3081,7 +3228,8 @@ function normalizeRosterLayout(rawLayout) {
 		boxmega: [],
 		trash: []
 	};
-	var keys = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+	var keys = getPlayerRosterZoneKeys();
+	keys.forEach(function (key) { if (!normalized[key]) normalized[key] = []; });
 	for (var i = 0; i < keys.length; i++) {
 		var key = keys[i];
 		var source = Array.isArray(layout[key]) ? layout[key] : [];
@@ -3110,14 +3258,7 @@ function saveCurrentPlayerRosterLayout() {
 
 function hasRosterLayoutEntries(layout) {
 	var normalizedLayout = normalizeRosterLayout(layout);
-	return !!(
-		normalizedLayout.team.length ||
-		normalizedLayout.teamRight.length ||
-		normalizedLayout.box.length ||
-		normalizedLayout.box2.length ||
-		normalizedLayout.boxmega.length ||
-		normalizedLayout.trash.length
-	);
+	return Object.keys(normalizedLayout).some(function (key) { return normalizedLayout[key].length > 0; });
 }
 
 function buildRosterLayoutFromCustomsets(customsets) {
@@ -3158,7 +3299,8 @@ function filterRosterLayoutToAvailableSets(layout) {
 		boxmega: [],
 		trash: []
 	};
-	var zoneKeys = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+	var zoneKeys = getPlayerRosterZoneKeys();
+	zoneKeys.forEach(function (key) { if (!filteredLayout[key]) filteredLayout[key] = []; });
 	for (var i = 0; i < zoneKeys.length; i++) {
 		var zoneKey = zoneKeys[i];
 		for (var j = 0; j < normalizedLayout[zoneKey].length; j++) {
@@ -3213,6 +3355,7 @@ function createRosterSpriteFromSetId(setId) {
 
 function applyPlayerRosterLayout(layout) {
 	var normalizedLayout = filterAeLuaAutoMegaPokemonLayout(layout);
+	renderPlayerRosterBoxes();
 	var containerMap = {
 		team: document.getElementById("team-poke-list"),
 		teamRight: document.getElementById("team-right-poke-list"),
@@ -3221,6 +3364,9 @@ function applyPlayerRosterLayout(layout) {
 		boxmega: document.getElementById("box-poke-listmega"),
 		trash: document.getElementById("trash-box")
 	};
+	getPlayerRosterBoxes().forEach(function (box) {
+		if (/^boxCustom/.test(box.key)) containerMap[box.key] = document.getElementById(getPlayerRosterBoxContainerId(box.key));
+	});
 	for (var zoneKey in containerMap) {
 		if (!Object.prototype.hasOwnProperty.call(containerMap, zoneKey)) continue;
 		if (containerMap[zoneKey]) containerMap[zoneKey].innerHTML = "";
@@ -3631,12 +3777,8 @@ function getTrainerPokContainerElement(node) {
 	if (!rootNode) return null;
 	var current = rootNode;
 	while (current) {
-		if (current.id === "team-poke-list" ||
-			current.id === "team-right-poke-list" ||
-			current.id === "box-poke-list" ||
-			current.id === "box-poke-list2" ||
-			current.id === "box-poke-listmega" ||
-			current.id === "trash-box") {
+		if (current.classList && current.classList.contains("dropzone") &&
+			current.closest("#player-roster-region")) {
 			return current;
 		}
 		current = current.parentElement;
@@ -3938,8 +4080,11 @@ function getPlayerRosterSortEntries(container) {
 function sortPlayerRoster(sortMode) {
 	var shouldSortBySpeed = sortMode === "speed";
 	var didSort = false;
-	for (var i = 0; i < PLAYER_ROSTER_SORTABLE_CONTAINER_IDS.length; i++) {
-		var container = document.getElementById(PLAYER_ROSTER_SORTABLE_CONTAINER_IDS[i]);
+	var sortableContainerIds = PLAYER_ROSTER_SORTABLE_CONTAINER_IDS.concat(getPlayerRosterBoxes()
+		.filter(function (box) { return /^boxCustom/.test(box.key); })
+		.map(function (box) { return getPlayerRosterBoxContainerId(box.key); }));
+	for (var i = 0; i < sortableContainerIds.length; i++) {
+		var container = document.getElementById(sortableContainerIds[i]);
 		var entries = getPlayerRosterSortEntries(container);
 		if (entries.length < 2) continue;
 		entries.sort(function (leftEntry, rightEntry) {
@@ -4177,6 +4322,9 @@ function setupFragSheetAutoRefresh() {
 		document.getElementById("box-poke-listmega"),
 		document.getElementById("trash-box")
 	];
+	getPlayerRosterBoxes().forEach(function (box) {
+		if (/^boxCustom/.test(box.key)) watchNodes.push(document.getElementById(getPlayerRosterBoxContainerId(box.key)));
+	});
 	fragSheetAutoObserver = new MutationObserver(function () {
 		scheduleFragSheetRefresh();
 	});
@@ -5967,7 +6115,7 @@ function autoImportAeLuaMegaSets(customsets, layout) {
 	var result = {addedSetIds: [], removedSetIds: [], didChangeCustomsets: false};
 	var sourceSetIds = [];
 	var seenSourceSetIds = {};
-	var zoneNames = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+	var zoneNames = Object.keys(normalizedLayout);
 	for (var zoneIndex = 0; zoneIndex < zoneNames.length; zoneIndex++) {
 		if (zoneNames[zoneIndex] === "trash") continue;
 		var zoneSetIds = normalizedLayout[zoneNames[zoneIndex]] || [];
@@ -6130,7 +6278,7 @@ function getAeLuaUniqueEvolvedSetId(oldSetId, newSpecies, customsets, layout) {
 	if (oldParsed.species === newSpecies) return oldSetId;
 	var baseLabel = oldParsed.label || (AE_LUA_POKEMON_SET_PREFIX + " Team");
 	var occupiedSetIds = {};
-	var zoneNames = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+	var zoneNames = Object.keys(layout);
 	for (var zoneIndex = 0; zoneIndex < zoneNames.length; zoneIndex++) {
 		var zoneSetIds = layout[zoneNames[zoneIndex]] || [];
 		for (var setIndex = 0; setIndex < zoneSetIds.length; setIndex++) {
@@ -6149,7 +6297,7 @@ function getAeLuaUniqueEvolvedSetId(oldSetId, newSpecies, customsets, layout) {
 }
 
 function removeAeLuaEvolvedSourceCustomSet(customsets, oldSetId, layout) {
-	var preservedZones = ["teamRight", "box", "box2", "boxmega", "trash"];
+	var preservedZones = Object.keys(layout).filter(function (key) { return key !== "team"; });
 	for (var zoneIndex = 0; zoneIndex < preservedZones.length; zoneIndex++) {
 		var zoneSetIds = layout[preservedZones[zoneIndex]] || [];
 		if (zoneSetIds.indexOf(oldSetId) !== -1) return;
@@ -6178,7 +6326,7 @@ function applyAeLuaTeamSetRename(oldSetId, newSetId) {
 
 function getAeLuaRosterSetLookup(layout) {
 	var lookup = {};
-	var zoneNames = ["team", "teamRight", "box", "box2", "boxmega", "trash"];
+	var zoneNames = Object.keys(layout);
 	for (var zoneIndex = 0; zoneIndex < zoneNames.length; zoneIndex++) {
 		var setIds = layout[zoneNames[zoneIndex]] || [];
 		for (var setIndex = 0; setIndex < setIds.length; setIndex++) {
@@ -8944,14 +9092,25 @@ var POKEMON_ICON_SHEET_COLUMNS = 12;
 var POKEMON_ICON_FALLBACK_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAALSURBVBhXY2AAAgAABQABqtXIUQAAAABJRU5ErkJggg==";
 var pokemonIconSheetRowsCache = 0;
 
-function getCustomFormSpriteSheets(speciesName) {
-	if (speciesName === "Mosslax") {
-		return {front: "./img/143-Mossy-Snorlax.png?alpha=1", icon: "./img/143-Mossy-Snorlax-Icon.png?alpha=1"};
-	}
-	if (speciesName === "Rotom-Stereo") {
-		return {front: "./img/479-Stereo-Rotom.png?alpha=1", icon: "./img/479-Stereo-Rotom-Icon.png?alpha=1"};
-	}
-	return null;
+var CUSTOM_POKEMON_ICON_KEYS = new Set([
+	"avalugg-black-ice", "avalugg-hisui-black-ice", "bergmite-black-ice",
+	"meowth-galar-rose-gold", "perrserker-rose-gold",
+	"sandshrew-alola-black-ice", "sandslash-alola-black-ice",
+	"flabebe-black", "flabebe-green", "flabebe-pink", "flabebe-purple",
+	"floette-black", "floette-green", "floette-pink", "floette-purple",
+	"florges-black", "florges-green", "florges-pink", "florges-purple",
+	"gholdengo-bronze", "gholdengo-oxidized", "gholdengo-silver",
+	"lombre-brown", "lombre-darkgreen", "lombre-purple",
+	"lotad", "lotad-brown", "lotad-darkgreen", "lotad-purple",
+	"ludicolo-brown", "ludicolo-darkgreen", "ludicolo-purple",
+	"rotom-stereo", "snorlax-mosslax"
+]);
+
+function getCustomPokemonIconUrl(speciesName) {
+	var iconKey = normalizeShowdownSpriteName(speciesName);
+	if (speciesName === "Mosslax") iconKey = "snorlax-mosslax";
+	return CUSTOM_POKEMON_ICON_KEYS.has(iconKey) ? "./js/pokemonicons/" + iconKey + ".png" +
+		(iconKey === "rotom-stereo" || iconKey === "snorlax-mosslax" ? "?v=2" : "") : "";
 }
 
 function shouldUseCustomTrainerSpriteRepo(pokemonName) {
@@ -9078,7 +9237,7 @@ function getIconSheetPositionForSpecies(speciesName) {
 function shouldPreferIconFallbackForSpecies(speciesName) {
 	var resolvedSpecies = String(speciesName || "").trim();
 	if (!resolvedSpecies) return false;
-	if (getCustomFormSpriteSheets(resolvedSpecies)) return true;
+	if (getCustomPokemonIconUrl(resolvedSpecies)) return true;
 	if (resolvedSpecies.indexOf("-Mega") === -1) return false;
 	return !!getIconSheetPositionForSpecies(resolvedSpecies);
 }
@@ -9178,22 +9337,25 @@ function applyIconSheetFallbackImage(imgNode, speciesName) {
 	imgNode.onload = null;
 	var requestedSpecies = speciesName || imgNode.getAttribute("data-species") || "";
 	var resolvedSpecies = getIconSheetFallbackSpecies(requestedSpecies, imgNode);
-	var customSheets = getCustomFormSpriteSheets(resolvedSpecies);
-	if (customSheets) {
-		var expanded = shouldUseExpandedIconFallback(imgNode);
-		var width = expanded ? (imgNode.clientWidth || imgNode.offsetWidth || 84) : POKEMON_ICON_WIDTH;
-		var height = expanded ? (imgNode.clientHeight || imgNode.offsetHeight || 84) : POKEMON_ICON_HEIGHT;
-		var frameSize = expanded ? Math.min(64, width, height) : width;
-		var sheetUrl = expanded ? customSheets.front : customSheets.icon;
+	var customIconUrl = getCustomPokemonIconUrl(resolvedSpecies);
+	if (customIconUrl) {
+		var useExpandedCustomIcon = shouldUseExpandedIconFallback(imgNode);
+		var customIconWidth = POKEMON_ICON_WIDTH;
+		var customIconHeight = POKEMON_ICON_HEIGHT;
+		if (useExpandedCustomIcon) {
+			var customNodeWidth = imgNode.clientWidth || imgNode.offsetWidth || 84;
+			var customNodeHeight = imgNode.clientHeight || imgNode.offsetHeight || 84;
+			customIconWidth = Math.min(customNodeWidth, customNodeHeight * POKEMON_ICON_WIDTH / POKEMON_ICON_HEIGHT);
+			customIconHeight = customIconWidth * POKEMON_ICON_HEIGHT / POKEMON_ICON_WIDTH;
+		}
 		imgNode.classList.add("sprite-icon");
-		imgNode.src = POKEMON_ICON_FALLBACK_DATA_URL;
-		imgNode.style.backgroundImage = "url('" + sheetUrl + "')";
-		imgNode.style.backgroundRepeat = "no-repeat";
-		imgNode.style.backgroundPosition = "0 0";
-		imgNode.style.backgroundSize = expanded ? (frameSize * 4) + "px " + frameSize + "px" : POKEMON_ICON_WIDTH + "px " + (POKEMON_ICON_HEIGHT * 2) + "px";
-		imgNode.style.width = (expanded ? frameSize : width) + "px";
-		imgNode.style.height = (expanded ? frameSize : height) + "px";
-		// Match the space a regular image leaves for its speed border.
+		imgNode.src = customIconUrl;
+		imgNode.style.backgroundImage = "";
+		imgNode.style.backgroundRepeat = "";
+		imgNode.style.backgroundPosition = "";
+		imgNode.style.backgroundSize = "";
+		imgNode.style.width = customIconWidth + "px";
+		imgNode.style.height = customIconHeight + "px";
 		if (imgNode.classList.contains("left-side") || imgNode.classList.contains("tag-partner-pok")) {
 			imgNode.style.boxSizing = "content-box";
 		}
@@ -10621,6 +10783,7 @@ function getTrainerPartyDisplayMegaFormName(entry) {
 function getTrainerPartyDisplayExtraFormName(entry) {
 	var resolvedPokemonName = resolveSetSpeciesNameForDexLookup(entry && entry.pokemonName);
 	if (resolvedPokemonName === "Palafin" && pokedex && pokedex["Palafin-Hero"]) return "Palafin-Hero";
+	if (resolvedPokemonName === "Minior" && pokedex && pokedex["Minior-Meteor"]) return "Minior-Meteor";
 	return getTrainerPartyDisplayMegaFormName(entry);
 }
 
@@ -13291,6 +13454,8 @@ $(document).ready(function () {
 	trainerFieldLockActiveTrainerKey = getCurrentTrainerFieldLockKey();
 	syncTrainerFieldLockButtonStyles();
 	bindPlayerRosterSearchInput();
+	renderPlayerRosterBoxes();
+	bindPlayerRosterBoxControls();
 	bindPlayerRosterBoxTeamButton();
 	bindPlayerRosterSortButtons();
 	ensureFragHistoryControls();
