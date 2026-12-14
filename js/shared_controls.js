@@ -7493,11 +7493,14 @@ function setFragHistoryControlsVisibility(isVisible) {
 function renderFragSheet() {
 	syncFragRoster();
 	updateTrainerFragBorderTotals();
+	// The panel rebuilds its table when opened. Avoid constructing hidden rows
+	// during page startup and while only the border totals need refreshing.
+	var fragsPanel = document.getElementById("frags-side-panel");
+	if (!fragsPanel || !fragsPanel.classList.contains("open")) return;
 	var container = document.getElementById("frags-table-wrap");
 	var summaryText = document.getElementById("frags-summary-text");
 	var currentFightLabelNode = document.getElementById("frags-current-fight-label");
 	if (!container || !summaryText || !currentFightLabelNode) return;
-	var fragsPanel = document.getElementById("frags-side-panel");
 	var showAllSplits = !!(fragsPanel && fragsPanel.classList.contains("fullscreen"));
 	setFragHistoryControlsVisibility(showAllSplits);
 
@@ -12424,7 +12427,7 @@ $(".gen").change(function () {
 	abilities = calc.ABILITIES[gen];
 	clearField();
 	$("#importedSets").prop("checked", false);
-	loadDefaultLists();
+	var firstValidSet = loadDefaultLists();
 	$(".gen-specific.g" + gen).show();
 	$(".gen-specific").not(".g" + gen).hide();
 	var typeOptions = getSelectOptions(Object.keys(typeChart));
@@ -12438,7 +12441,6 @@ $(".gen").change(function () {
 	var itemOptions = getSelectOptions(items, true);
 	$("select.item").find("option").remove().end().append("<option value=\"\">(none)</option>" + itemOptions);
 
-	var firstValidSet = getFirstValidSetOption();
 	if (firstValidSet && firstValidSet.id) {
 		if (window.console && typeof window.console.debug === "function") {
 			window.console.debug("[AstralCalc] gen change selecting default encounter", {
@@ -12784,6 +12786,7 @@ function loadDefaultLists() {
 			callback(selectedOption || initialDefaultOption);
 		}
 	});
+	return initialDefaultOption;
 }
 
 function allPokemon(selector) {

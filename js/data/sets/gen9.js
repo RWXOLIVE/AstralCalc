@@ -3282,7 +3282,7 @@ var SETDEX_SV = {
             },
             "moves": ["Explosion"]
         },
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000163",
             "level": 39,
             "ability": "Immunity",
@@ -3318,7 +3318,7 @@ var SETDEX_SV = {
         }
     },
     "Scolipede": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000131",
             "level": 39,
             "ability": "Speed Boost",
@@ -3393,7 +3393,7 @@ var SETDEX_SV = {
         }
     },
     "Whimsicott": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000132",
             "level": 39,
             "ability": "Prankster",
@@ -3433,7 +3433,7 @@ var SETDEX_SV = {
         }
     },
     "Swellow": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000133",
             "level": 39,
             "ability": "Guts",
@@ -3482,7 +3482,7 @@ var SETDEX_SV = {
     }
     },
     "Eiscue": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000134",
             "level": 39,
             "ability": "Ice Face",
@@ -3505,7 +3505,7 @@ var SETDEX_SV = {
         }
     },
     "Sandy Shocks": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000135",
             "level": 39,
             "ability": "Protosynthesis",
@@ -3543,7 +3543,7 @@ var SETDEX_SV = {
         }
     },
     "Hawlucha": {
-    "Cool Trainer Randall | Petalburg Gym": {
+    "Cool Trainer Randall | Petalburg Gym - Speed Room": {
             "index": "0000000136",
             "level": 39,
             "ability": "Unburden",
@@ -3611,7 +3611,7 @@ var SETDEX_SV = {
         }
     },
     "Drowzee": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000137",
             "level": 39,
             "ability": "Inner Focus",
@@ -3624,7 +3624,7 @@ var SETDEX_SV = {
         }
     },
     "Bastiodon": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000138",
             "level": 39,
             "ability": "Bulletproof",
@@ -3648,7 +3648,7 @@ var SETDEX_SV = {
         }
     },
     "Dunsparce": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000139",
             "level": 40,
             "ability": "Serene Grace",
@@ -3661,7 +3661,7 @@ var SETDEX_SV = {
         }
     },
     "Togekiss": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000140",
             "level": 39,
             "ability": "Super Luck",
@@ -3699,7 +3699,7 @@ var SETDEX_SV = {
         }
     },
     "Delphox": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000141",
             "level": 39,
             "ability": "Magician",
@@ -3736,7 +3736,7 @@ var SETDEX_SV = {
         }
     },
     "Brute Bonnet": {
-    "Cool Trainer Mary | Petalburg Gym": {
+    "Cool Trainer Mary | Petalburg Gym - Slow Room": {
             "index": "0000000142",
             "level": 39,
             "ability": "Protosynthesis",
@@ -3762,7 +3762,7 @@ var SETDEX_SV = {
         }
     },
     "Volbeat": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000143",
             "level": 40,
             "ability": "Prankster",
@@ -3775,7 +3775,7 @@ var SETDEX_SV = {
         }
     },
     "Iron Jugulis": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000144",
             "level": 39,
             "ability": "Quark Drive",
@@ -3800,7 +3800,7 @@ var SETDEX_SV = {
         }
     },
     "Ursaluna": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000145",
             "level": 39,
             "ability": "Guts",
@@ -3955,7 +3955,7 @@ var SETDEX_SV = {
         }
     },
     "Zoroark": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000146",
             "level": 39,
             "ability": "Illusion",
@@ -4017,7 +4017,7 @@ var SETDEX_SV = {
         }
     },
     "Spinda": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000147",
             "level": 39,
             "ability": "Contrary",
@@ -4054,7 +4054,7 @@ var SETDEX_SV = {
         }
     },
     "Toxicroak": {
-    "Cool Trainer Parker | Petalburg Gym": {
+    "Cool Trainer Parker | Petalburg Gym - Confusion Room": {
             "index": "0000000148",
             "level": 39,
             "ability": "Dry Skin",
@@ -4114,7 +4114,7 @@ var SETDEX_SV = {
         }
     },
     "Chansey": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000149",
             "level": 39,
             "ability": "Serene Grace",
@@ -4152,7 +4152,7 @@ var SETDEX_SV = {
         },
     },
     "Shuckle": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000150",
             "level": 39,
             "ability": "Sturdy",
@@ -4176,7 +4176,7 @@ var SETDEX_SV = {
     }
     },
     "Toxapex": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000151",
             "level": 39,
             "ability": "Corrosion",
@@ -4214,7 +4214,7 @@ var SETDEX_SV = {
         }
     },
     "Cursola": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000152",
             "level": 39,
             "ability": "Perish Body",
@@ -4240,7 +4240,7 @@ var SETDEX_SV = {
         }
     },
     "Blissey": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000153",
             "level": 39,
             "ability": "Serene Grace",
@@ -4264,7 +4264,7 @@ var SETDEX_SV = {
         }
     },
     "Scream Tail": {
-    "Cool Trainer Alexia | Petalburg Gym": {
+    "Cool Trainer Alexia | Petalburg Gym - Defense Room": {
             "index": "0000000154",
             "level": 39,
             "ability": "Protosynthesis",
@@ -4301,7 +4301,7 @@ var SETDEX_SV = {
         }
     },
     "Blastoise": {
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000155",
             "level": 39,
             "ability": "Torrent",
@@ -4312,7 +4312,7 @@ var SETDEX_SV = {
             },
             "moves": ["Aqua Ring","Protect","Substitute","Mirror Coat"]
         },
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000172",
             "level": 39,
             "ability": "Torrent",
@@ -4366,7 +4366,7 @@ var SETDEX_SV = {
             },
             "moves": ["Milk Drink","Body Slam","Body Press","Curse"]
         },
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000156",
             "level": 39,
             "ability": "Sap Sipper",
@@ -4420,7 +4420,7 @@ var SETDEX_SV = {
         },
     },
     "Arboliva": {
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000157",
             "level": 39,
             "ability": "Seed Sower",
@@ -4433,7 +4433,7 @@ var SETDEX_SV = {
         }
     },
     "Exeggutor-Alola": {
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000158",
             "level": 39,
             "ability": "Harvest",
@@ -4459,7 +4459,7 @@ var SETDEX_SV = {
         }
     },
     "Sableye": {
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000159",
             "level": 39,
             "ability": "Prankster",
@@ -4535,7 +4535,7 @@ var SETDEX_SV = {
     }
     },
     "Slither Wing": {
-    "Cool Trainer George | Petalburg Gym": {
+    "Cool Trainer George | Petalburg Gym - Recovery Room": {
             "index": "0000000160",
             "level": 39,
             "ability": "Protosynthesis",
@@ -4559,7 +4559,7 @@ var SETDEX_SV = {
         }
     },
     "Pikachu-Partner": {
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000161",
             "level": 38,
             "ability": "Static",
@@ -4572,7 +4572,7 @@ var SETDEX_SV = {
         }
     },
     "Arcanine": {
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000162",
             "level": 39,
             "ability": "Intimidate",
@@ -4634,7 +4634,7 @@ var SETDEX_SV = {
         }
     },
     "Articuno": {
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000164",
             "level": 39,
             "ability": "Pressure",
@@ -4660,7 +4660,7 @@ var SETDEX_SV = {
         }
     },
     "Luvdisc": {
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000165",
             "level": 39,
             "ability": "Heart Boost",
@@ -4705,7 +4705,7 @@ var SETDEX_SV = {
         },
         "moves": ["Solar Beam","Sludge Bomb","Earth Power","Growth"]
     },
-    "Ex Champion Red | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - OHKO Room": {
             "index": "0000000166",
             "level": 39,
             "ability": "Overgrow",
@@ -4768,7 +4768,7 @@ var SETDEX_SV = {
         }
     },
     "Eevee-Starter": {
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000167",
             "level": 38,
             "ability": "Adaptability",
@@ -4781,7 +4781,7 @@ var SETDEX_SV = {
         }
     },
     "Victreebel": {
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000168",
             "level": 39,
             "ability": "Chlorophyll",
@@ -4794,7 +4794,7 @@ var SETDEX_SV = {
         }
     },
     "Simisear": {
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000169",
             "level": 39,
             "ability": "Gluttony",
@@ -4807,7 +4807,7 @@ var SETDEX_SV = {
         }
     },
     "Zapdos": {
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000170",
             "level": 39,
             "ability": "Static",
@@ -4850,7 +4850,7 @@ var SETDEX_SV = {
     }
     },
     "Palossand": {
-    "Ex Champion Green | Petalburg Gym": {
+    "Ex Champion Red | Petalburg Gym - Strength Room": {
             "index": "0000000171",
             "level": 39,
             "ability": "Water Compaction",
@@ -9789,6 +9789,19 @@ var SETDEX_SV = {
             },
             "moves": ["Electro Shot","Signal Beam","Energy Ball","Baton Pass"]
         },
+    "Team Galactic Grunt #2 | Mt Pyre": {
+        "index": "0000001244",
+        "level": 95,
+        "ability": "Battery",
+        "item": "Iapapa Berry",
+        "nature": "Sassy",
+        "teraType": "Bug",
+        "setdouble": "True",
+        "ivs": {
+            "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
+        },
+        "moves": ["Silk Trap","Zap Cannon","Signal Beam","Substitute"]
+    },
     },
     "Raichu-Alola": {
     "Leader Elesa | Mauville Gym": {
@@ -17659,21 +17672,6 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Thunderbolt","Follow Me","Energy Ball","Knock Off"]
-    }
-},
-"Vikavolt": {
-    "Team Galactic Grunt #2 | Mt Pyre": {
-        "index": "0000001244",
-        "level": 95,
-        "ability": "Battery",
-        "item": "Iapapa Berry",
-        "nature": "Sassy",
-        "teraType": "Bug",
-        "setdouble": "True",
-        "ivs": {
-            "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
-        },
-        "moves": ["Silk Trap","Zap Cannon","Signal Beam","Substitute"]
     }
 },
 "Heliolisk": {
