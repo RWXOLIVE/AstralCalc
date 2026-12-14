@@ -157,6 +157,12 @@ function SavePokemonSet(pokeInfo) {
 	if (!pokemon || !pokemon.name) return;
 	var selectedSet = pokeInfo.find("input.set-selector").val() || "";
 	var parsedSet = typeof parseSetId === "function" ? parseSetId(selectedSet) : null;
+	var selectedSetData = parsedSet && setdex && setdex[parsedSet.species] && setdex[parsedSet.species][parsedSet.label];
+	if (selectedSetData && selectedSetData.aeLuaAutoImportedMega) {
+		pokemon.aeLuaManualMegaSourceSetId = selectedSetData.aeLuaAutoMegaSourceSetId;
+	} else if (selectedSetData && selectedSetData.aeLuaManualMegaSourceSetId) {
+		pokemon.aeLuaManualMegaSourceSetId = selectedSetData.aeLuaManualMegaSourceSetId;
+	}
 	var baseSetName = (parsedSet && parsedSet.label) || getSetNameFromSelection(selectedSet) || "Custom Set";
 	pokemon.shiny = isShinySet(selectedSet);
 	pokemon.nameProp = baseSetName;
@@ -443,6 +449,7 @@ function addToDex(poke, isNewImport) {
 		dexObject.PreDamage = poke.PreDamage;
 	}
 	if (poke.shiny === true) dexObject.shiny = true;
+	if (poke.aeLuaManualMegaSourceSetId) dexObject.aeLuaManualMegaSourceSetId = poke.aeLuaManualMegaSourceSetId;
 	dexObject.level = poke.level;
 	dexObject.evs = toLegacyStatsTable(poke.evs);
 	dexObject.ivs = toLegacyStatsTable(poke.ivs);

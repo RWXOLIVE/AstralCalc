@@ -6084,6 +6084,7 @@ function removeDuplicateAeLuaAutoMegaSetIdsFromRoster(layout, customsets, megaSp
 
 function buildAeLuaAutoMegaSet(sourceSetId, megaSpecies, sourceSetData) {
 	var megaSet = Object.assign({}, sourceSetData || {});
+	delete megaSet.astralSync;
 	if (sourceSetData && sourceSetData.evs && typeof sourceSetData.evs === "object") {
 		megaSet.evs = Object.assign({}, sourceSetData.evs);
 	}
@@ -6138,10 +6139,44 @@ function hasAeLuaMegaSourceMoves(setData) {
 	}));
 }
 
+function getAeLuaSavedMegaSetIdForSource(customsets, layout, megaSpecies, sourceSetId) {
+	var sourceLabel = parseSetId(sourceSetId).label;
+	var speciesSets = customsets[megaSpecies] || {};
+	var zoneNames = Object.keys(layout).filter(function (name) { return name !== "boxmega" && name !== "trash"; });
+	zoneNames.push("boxmega");
+	for (var zoneIndex = 0; zoneIndex < zoneNames.length; zoneIndex++) {
+		var setIds = layout[zoneNames[zoneIndex]] || [];
+		for (var setIndex = 0; setIndex < setIds.length; setIndex++) {
+			var setId = setIds[setIndex];
+			var parsedSet = parseSetId(setId);
+			if (parsedSet.species !== megaSpecies) continue;
+			var setData = speciesSets[parsedSet.label];
+			if (!setData || setData[AE_LUA_AUTO_MEGA_SET_FLAG]) continue;
+			var legacyLabelSuffix = parsedSet.label.slice(sourceLabel.length);
+			var matchesLegacyLabel = parsedSet.label === sourceLabel ||
+				(parsedSet.label.indexOf(sourceLabel) === 0 && /^ Mega(?: [2-9]\d*)?$/.test(legacyLabelSuffix));
+			if (setData.aeLuaManualMegaSourceSetId === sourceSetId ||
+				(!setData.aeLuaManualMegaSourceSetId && matchesLegacyLabel)) return setId;
+		}
+	}
+	return "";
+}
+
 function autoImportAeLuaMegaSets(customsets, layout) {
 	var normalizedLayout = normalizeRosterLayout(layout);
 	var layoutLookup = getAeLuaRosterSetLookup(normalizedLayout);
 	var result = {addedSetIds: [], removedSetIds: [], didChangeCustomsets: false};
+	Object.keys(normalizedLayout).forEach(function (zoneName) {
+		if (zoneName === "trash") return;
+		normalizedLayout[zoneName] = normalizedLayout[zoneName].filter(function (setId) {
+			var speciesName = parseSetId(setId).species;
+			if (!/-Mega(?:-|$)/i.test(speciesName)) return true;
+			if (Object.keys(getAeLuaExistingPokemonSetData(setId, customsets)).length) return true;
+			if (result.removedSetIds.indexOf(setId) === -1) result.removedSetIds.push(setId);
+			delete layoutLookup[setId];
+			return false;
+		});
+	});
 	var sourceSetIds = [];
 	var seenSourceSetIds = {};
 	var zoneNames = Object.keys(normalizedLayout);
@@ -6166,6 +6201,21 @@ function autoImportAeLuaMegaSets(customsets, layout) {
 		if (!hasAeLuaMegaSourceMoves(sourceSetData)) continue;
 		for (var megaIndex = 0; megaIndex < megaFormes.length; megaIndex++) {
 			var megaSpecies = megaFormes[megaIndex];
+			var savedMegaSetId = getAeLuaSavedMegaSetIdForSource(customsets, normalizedLayout,
+				megaSpecies, sourceSetId);
+			if (savedMegaSetId) {
+				var savedMegaDuplicates = removeDuplicateAeLuaAutoMegaSetIdsFromRoster(normalizedLayout,
+					customsets, megaSpecies, savedMegaSetId, sourceSetId, sourceSetData);
+				for (var savedDuplicateIndex = 0; savedDuplicateIndex < savedMegaDuplicates.length; savedDuplicateIndex++) {
+					var savedDuplicateSetId = savedMegaDuplicates[savedDuplicateIndex];
+					if (result.removedSetIds.indexOf(savedDuplicateSetId) === -1) result.removedSetIds.push(savedDuplicateSetId);
+					if (savedDuplicateSetId !== savedMegaSetId) {
+						delete layoutLookup[savedDuplicateSetId];
+						result.didChangeCustomsets = true;
+					}
+				}
+				continue;
+			}
 			var megaSetLabel = getAeLuaAutoMegaSetLabel(customsets, megaSpecies, sourceSetId,
 				sourceSetData, normalizedLayout, layoutLookup);
 			var megaSetId = megaSpecies + " (" + megaSetLabel + ")";

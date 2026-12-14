@@ -1,4 +1,4 @@
-/* global AstralSync, gen, pokedex, moves, items, abilities, calc, setdex, buildAeLuaPokemonSet, setSelectedSetIdForSide, collectPlayerRosterLayout, applyPlayerRosterLayout, applyPlayerRosterSearchFilter, syncFragRoster, renderFragSheet, updateDex, Promise */
+/* global AstralSync, gen, pokedex, moves, items, abilities, calc, setdex, buildAeLuaPokemonSet, setSelectedSetIdForSide, collectPlayerRosterLayout, applyPlayerRosterLayout, applyPlayerRosterSearchFilter, syncFragRoster, renderFragSheet, updateDex, getAppSettings, autoImportMegasForCurrentRoster, Promise */
 (function () {
 	"use strict";
 	var snapshot = {party: [], pc: [], battle: null};
@@ -19,6 +19,7 @@
 		Object.keys(saved).forEach(function (species) {
 			Object.keys(saved[species] || {}).forEach(function (label) {
 				var set = saved[species][label];
+				if (set && set.aeLuaAutoImportedMega) return;
 				var live = set && set.astralSync;
 				if (!live || !Number.isInteger(live.slot) || live.slot < 1 ||
 					live.slot > 30 || typeof live.location !== "string") return;
@@ -37,7 +38,10 @@
 		var saved = savedSets();
 		Object.keys(saved).forEach(function (species) {
 			Object.keys(saved[species] || {}).forEach(function (label) {
-				if (saved[species][label] && saved[species][label].astralSync) delete saved[species][label];
+				var set = saved[species][label];
+				if (!set || !set.astralSync) return;
+				if (set.aeLuaAutoImportedMega) delete set.astralSync;
+				else delete saved[species][label];
 			});
 			if (!Object.keys(saved[species] || {}).length) delete saved[species];
 		});
@@ -175,7 +179,9 @@
 			snapshot = next;
 			install();
 			persistSnapshot();
-			applyRoster(previous, next);
+			var rosterApplied = applyRoster(previous, next);
+			if (rosterApplied && typeof getAppSettings === "function" && getAppSettings().autoImportMegas &&
+				typeof autoImportMegasForCurrentRoster === "function") autoImportMegasForCurrentRoster();
 			refreshSelectedSyncedPokemon(previous, next);
 			busy = false;
 			var status = "Astral Emerald is connected. Party imported.";
