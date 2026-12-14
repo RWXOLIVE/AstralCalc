@@ -13571,13 +13571,10 @@ $(document).ready(function () {
 	bindAeLuaFragImportControls();
 	bindFieldSideControlsToggle();
 	bindTrainerSequence();
-	loadDefaultLists();
 	observeSetSelectorWidths();
 	$(window).off("resize.setselector").on("resize.setselector", scheduleSetSelectorTextFit);
 	setupFragSheetAutoRefresh();
 	syncSettingsPanelUi();
-	syncFragRoster();
-	renderFragSheet();
 	initializeAbilityItemSearchSelects();
 	bindAbilityItemSearchRefresh();
 	$("select.move-selector").select2({

@@ -483,6 +483,7 @@ function addToDex(poke, isNewImport) {
 	}
 }
 
+var hasUpdatedDex = false;
 function updateDex(customsets) {
 	customsets = normalizeCustomSetStorage(customsets);
 	var dexTables = [
@@ -496,7 +497,9 @@ function updateDex(customsets) {
 		typeof SETDEX_GSC === "undefined" ? null : SETDEX_GSC,
 		typeof SETDEX_RBY === "undefined" ? null : SETDEX_RBY
 	];
-	for (var tableIndex = 0; tableIndex < dexTables.length; tableIndex++) {
+	// The first call runs against freshly loaded set tables. Only later calls
+	// can contain custom sets left by a previous import in this page session.
+	for (var tableIndex = 0; hasUpdatedDex && tableIndex < dexTables.length; tableIndex++) {
 		var dexTable = dexTables[tableIndex];
 		if (!dexTable) continue;
 		for (var dexPokemon in dexTable) {
@@ -541,6 +544,7 @@ function updateDex(customsets) {
 			SETDEX_RBY[pokemon][moveset] = savedSet;
 		}
 	}
+	hasUpdatedDex = true;
 	localStorage.customsets = JSON.stringify(customsets);
 }
 
