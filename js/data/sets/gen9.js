@@ -17960,4 +17960,16 @@ var SETDEX_SV = {
             "moves": ["Swords Dance","Fishious Rend","Ice Punch","Dragon Rush"]
         }
     },
+    "Golduck-Gold": {
+        "Quacker IBazzo | Cave Of Origin": {
+            "index": "0000001302",
+            "Weather": "Rain",
+            "level": 96,
+            "ability": "Swift Swim",
+            "item": "Red Card",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Reflect","Light Screen","Hydro Pump","Future Sight"]
+        }
+    },
 };

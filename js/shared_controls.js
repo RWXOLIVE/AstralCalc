@@ -9207,6 +9207,7 @@ var CUSTOM_POKEMON_ICON_KEYS = new Set([
 	"floette-black", "floette-green", "floette-pink", "floette-purple",
 	"florges-black", "florges-green", "florges-pink", "florges-purple",
 	"gholdengo-bronze", "gholdengo-oxidized", "gholdengo-silver",
+	"golduck-gold",
 	"lombre-brown", "lombre-darkgreen", "lombre-purple",
 	"lotad", "lotad-brown", "lotad-darkgreen", "lotad-purple",
 	"ludicolo-brown", "ludicolo-darkgreen", "ludicolo-purple",
@@ -9231,6 +9232,7 @@ function getTrainerSpriteRepoBaseUrlByName(pokemonName) {
 }
 
 function getTrainerSpriteUrlByName(pokemonName) {
+	if (pokemonName === "Golduck-Gold") return "./js/pokemonsprites/golduck-gold.png";
 	var normalizedName = pokemonName === "Aegislash-Shield" ? "Aegislash" : pokemonName;
 	var spriteName = normalizeTrainerSpriteName(normalizedName);
 	return getTrainerSpriteRepoBaseUrlByName(normalizedName) + spriteName + ".png";
@@ -9456,11 +9458,20 @@ function applyIconSheetFallbackImage(imgNode, speciesName) {
 			customIconHeight = customIconWidth * POKEMON_ICON_HEIGHT / POKEMON_ICON_WIDTH;
 		}
 		imgNode.classList.add("sprite-icon");
-		imgNode.src = customIconUrl;
-		imgNode.style.backgroundImage = "";
-		imgNode.style.backgroundRepeat = "";
-		imgNode.style.backgroundPosition = "";
-		imgNode.style.backgroundSize = "";
+		if (resolvedSpecies === "Golduck-Gold") {
+			var iconScale = customIconWidth / POKEMON_ICON_WIDTH;
+			imgNode.src = POKEMON_ICON_FALLBACK_DATA_URL;
+			imgNode.style.backgroundImage = 'url("' + customIconUrl + '"), var(--trainer-pok-damage-layer, linear-gradient(transparent, transparent))';
+			imgNode.style.backgroundRepeat = "no-repeat, no-repeat";
+			imgNode.style.backgroundPosition = "center -" + (4 * iconScale) + "px, 0 0";
+			imgNode.style.backgroundSize = (32 * iconScale) + "px " + (64 * iconScale) + "px, 100% 100%";
+		} else {
+			imgNode.src = customIconUrl;
+			imgNode.style.backgroundImage = "";
+			imgNode.style.backgroundRepeat = "";
+			imgNode.style.backgroundPosition = "";
+			imgNode.style.backgroundSize = "";
+		}
 		imgNode.style.width = customIconWidth + "px";
 		imgNode.style.height = customIconHeight + "px";
 		if (imgNode.classList.contains("left-side") || imgNode.classList.contains("tag-partner-pok")) {
@@ -9500,6 +9511,7 @@ function applyPrimaryIconSheetIfNeeded(node, speciesName) {
 	var resolvedSpecies = String(speciesName || node.getAttribute("data-species") || "").trim();
 	if (!resolvedSpecies) return;
 	if (node.getAttribute("data-sprite-fallback-stage") === "shiny") return;
+	if (resolvedSpecies === "Golduck-Gold" && (node.id === "p1mon" || node.id === "p2mon")) return;
 	if (!shouldUseIconSheetAsPrimarySpriteSource(resolvedSpecies)) return;
 	applyIconSheetFallbackImage(node, resolvedSpecies);
 }
@@ -9578,6 +9590,10 @@ function setTrainerSpriteImage(node, speciesName, setId) {
 			applyIconSheetFallbackImage(this, resolvedSpecies);
 		};
 		node.src = getShowdownTrainerSpriteUrlByName(resolvedSpecies, true);
+		return;
+	}
+	if (resolvedSpecies === "Golduck-Gold" && (node.id === "p1mon" || node.id === "p2mon")) {
+		node.src = getTrainerSpriteUrlByName(resolvedSpecies);
 		return;
 	}
 	if (shouldUseIconSheetAsPrimarySpriteSource(resolvedSpecies)) {

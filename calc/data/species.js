@@ -8978,6 +8978,7 @@ var PLA_PATCH = {
 };
 var SV_PATCH = {
     Bergmite: { otherFormes: ['Bergmite-Black-Ice'] },
+    Golduck: { otherFormes: ['Golduck-Gold'] },
     Meowth: { otherFormes: ['Meowth-Alola', 'Meowth-Galar', 'Meowth-Galar-Rose-Gold', 'Meowth-Gmax'] },
     Perrserker: { otherFormes: ['Perrserker-Rose-Gold'] },
     Sandshrew: { otherFormes: ['Sandshrew-Alola', 'Sandshrew-Alola-Black-Ice'] },
@@ -9003,6 +9004,13 @@ var SV_PATCH = {
         abilities: { 0: 'Solid Rock' },
         baseSpecies: 'Bergmite',
         nfe: true
+    },
+    'Golduck-Gold': {
+        types: ['Water', 'Psychic'],
+        bs: { hp: 80, at: 82, df: 78, sa: 95, sd: 80, sp: 85 },
+        weightkg: 76.6,
+        abilities: { 0: 'Swift Swim' },
+        baseSpecies: 'Golduck'
     },
     'Meowth-Galar-Rose-Gold': {
         types: ['Steel'],
