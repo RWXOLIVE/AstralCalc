@@ -2585,7 +2585,7 @@ var SETDEX_SV = {
             "ability": "Snow Warning",
             "item": "Focus Band",
             "nature": "Timid",
-            "teraType": "Ice",
+            "Weather": "Snow",
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
@@ -3322,12 +3322,12 @@ var SETDEX_SV = {
             "index": "0000000131",
             "level": 39,
             "ability": "Speed Boost",
-            "item": "Assault Vest",
+            "item": "Iron Ball",
             "nature": "Careful",
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
-            "moves": ["Earthquake","X-Scissor","Cross Poison","Rock Slide"]
+            "moves": ["Stomping Tantrum","X-Scissor","Cross Poison","Rock Slide"]
         },
     "Kindler Cole | Lavaridge Gym": {
             "index": "0000000587",
@@ -3402,7 +3402,7 @@ var SETDEX_SV = {
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
-            "moves": ["Tailwind","Moonblast","Leech Seed","Substitute"]
+            "moves": ["Tailwind","Dazzling Gleam","Leech Seed","Substitute"]
         },
         "Expert Makayla | Route 133": {
             "index": "0000001108",
@@ -3442,7 +3442,7 @@ var SETDEX_SV = {
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
-            "moves": ["Protect","Sky Attack","Brave Bird","Double-Edge"]
+            "moves": ["Protect","Wild Charge","Brave Bird","Double-Edge"]
         },
     "Cool Trainer Caroline | Route 108": {
             "index": "0000000241",
@@ -3510,11 +3510,11 @@ var SETDEX_SV = {
             "level": 39,
             "ability": "Protosynthesis",
             "item": "Soft Sand",
-            "nature": "Timid",
+            "nature": "Adamant",
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
-            "moves": ["Discharge","Earth Power","Tri Attack","Stealth Rock"]
+            "moves": ["Discharge","Scorching Sands","Tri Attack","Stealth Rock"]
         },
         "Magma Leader Maxie | Mt Chimney": {
             "index": "0000000576",
@@ -3548,7 +3548,7 @@ var SETDEX_SV = {
             "level": 39,
             "ability": "Unburden",
             "item": "White Herb",
-            "nature": "Adamant",
+            "nature": "Calm",
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
@@ -3804,7 +3804,7 @@ var SETDEX_SV = {
             "index": "0000000145",
             "level": 39,
             "ability": "Guts",
-            "item": "Berserk Gene",
+            "item": "Sitrus Berry",
             "nature": "Adamant",
             "ivs": {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
@@ -9623,6 +9623,16 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Stomping Tantrum","Iron Head","Guillotine","First Impression"]
+        },
+        "Quacker IBazzo | Cave Of Origin": {
+            "index": "0000001304",
+            "Weather": "Rain",
+            "level": 96,
+            "ability": "Hustle",
+            "item": "Blunder Policy",
+            "nature": "Adamant",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Iron Head","Stomping Tantrum","Leech Life","Stone Edge"]
         }
     },
     "Electabuzz": {
@@ -11963,6 +11973,16 @@ var SETDEX_SV = {
                 "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
             },
             "moves": ["Aqua Tail","Earthquake","Head Smash","Dual Wingbeat"]
+        },
+        "Quacker IBazzo | Cave Of Origin": {
+            "index": "0000001305",
+            "Weather": "Rain",
+            "level": 96,
+            "ability": "Dry Skin",
+            "item": "Focus Sash",
+            "nature": "Timid",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Hurricane","Ancient Power","Earth Power","Roost"]
         }
     },  
     "Houndstone": {
@@ -15196,6 +15216,16 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 0
         },
         "moves": ["Protect","Thunder","Hyper Voice","Dragon Pulse"]
+    },
+    "Quacker IBazzo | Cave Of Origin": {
+        "index": "0000001301",
+        "Weather": "Rain",
+        "level": 96,
+        "ability": "Berserk",
+        "item": "Drampanite",
+        "nature": "Bold",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Boomburst","Draco Meteor","Hydro Pump","Glare"]
     }
 },
 "Pidgeot-Mega": {
@@ -16893,6 +16923,16 @@ var SETDEX_SV = {
             "hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31
         },
         "moves": ["Thunderbolt","Scald","Snarl","Aura Sphere"]
+    },
+    "Quacker IBazzo | Cave Of Origin": {
+        "index": "0000001303",
+        "Weather": "Rain",
+        "level": 96,
+        "ability": "Pressure",
+        "item": "Shuca Berry",
+        "nature": "Timid",
+        "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+        "moves": ["Thunder","Volt Switch","Weather Ball","HP Ice"]
     }
 },
 "Feraligatr-Mega": {
@@ -17906,6 +17946,18 @@ var SETDEX_SV = {
             "nature": "Timid",
             "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
             "moves": ["Nasty Plot","Aura Sphere","Flash Cannon","Water Pulse"]
+        }
+    },
+    "Feraligatr": {
+        "Quacker IBazzo | Cave Of Origin": {
+            "index": "0000001306",
+            "Weather": "Rain",
+            "level": 96,
+            "ability": "Swift Swim",
+            "item": "Life Orb",
+            "nature": "Jolly",
+            "ivs": {"hp": 31, "at": 31, "df": 31, "sa": 31, "sd": 31, "sp": 31},
+            "moves": ["Swords Dance","Fishious Rend","Ice Punch","Dragon Rush"]
         }
     },
 };

@@ -416,7 +416,7 @@ var RBY = {
         bs: { hp: 105, at: 95, df: 80, sp: 90, sl: 40 },
         weightkg: 80
     },
-    Kingler: { types: ['Water', 'Steel'], bs: { hp: 55, at: 130, df: 115, sp: 75, sl: 50 }, weightkg: 60 },
+    Kingler: { types: ['Water', 'Steel'], bs: { hp: 75, at: 130, df: 115, sp: 85, sl: 60 }, weightkg: 60 },
     Koffing: {
         types: ['Poison'],
         bs: { hp: 40, at: 65, df: 95, sp: 35, sl: 60 },
@@ -949,7 +949,7 @@ var GSC_PATCH = {
     Kadabra: { bs: { sa: 120, sd: 70 } },
     Kakuna: { bs: { sa: 25, sd: 25 } },
     Kangaskhan: { bs: { sa: 40, sd: 80 } },
-    Kingler: { bs: { sa: 50, sd: 50 } },
+    Kingler: { bs: { sa: 50, sd: 60 } },
     Koffing: { bs: { sa: 60, sd: 45 } },
     Krabby: { bs: { sa: 25, sd: 25 } },
     Lapras: { bs: { sa: 85, sd: 95 } },
@@ -1098,7 +1098,7 @@ var GSC_PATCH = {
     },
     Crobat: {
         types: ['Poison', 'Flying'],
-        bs: { hp: 85, at: 90, df: 80, sa: 70, sd: 80, sp: 130 },
+        bs: { hp: 85, at: 90, df: 80, sa: 90, sd: 80, sp: 130 },
         weightkg: 75
     },
     Croconaw: {
@@ -6326,7 +6326,7 @@ var SM_PATCH = {
     },
     Bruxish: {
         types: ['Water', 'Psychic'],
-        bs: { hp: 68, at: 105, df: 70, sa: 70, sd: 70, sp: 92 },
+        bs: { hp: 76, at: 115, df: 85, sa: 70, sd: 85, sp: 92 },
         weightkg: 19,
         abilities: { 0: 'Dazzling' }
     },
